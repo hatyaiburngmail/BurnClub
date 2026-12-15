@@ -83,7 +83,6 @@
       padding-bottom: env(safe-area-inset-bottom);
     }
 
-    /* ปรับแต่งกล้อง html5-qrcode ให้เข้ากับธีมมืด */
     #qrReader video,
     #couponQrReader video {
       border-radius: 1rem !important;
@@ -94,7 +93,6 @@
       background: #000 !important;
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 4px; height: 4px; }
     ::-webkit-scrollbar-track { background: #0D0D0D; }
     ::-webkit-scrollbar-thumb { background: #333; border-radius: 999px; }
@@ -135,10 +133,8 @@
           </filter>
         </defs>
 
-        <!-- พื้นหลังวงกลมและขอบทอง -->
         <circle cx="100" cy="100" r="95" fill="url(#burnBgMain)" stroke="url(#burnGoldRing)" stroke-width="3.2" />
 
-        <!-- สะเก็ดไฟสีส้มอ่อนๆ -->
         <g opacity="0.85">
           <ellipse cx="34" cy="134" rx="1.6" ry="3.6" transform="rotate(28 34 134)" fill="#FF7A1A" />
           <ellipse cx="25" cy="152" rx="1.4" ry="3.2" transform="rotate(22 25 152)" fill="#FF9436" />
@@ -150,7 +146,6 @@
           <ellipse cx="136" cy="174" rx="1.5" ry="3.2" transform="rotate(34 136 174)" fill="#E85D04" />
         </g>
 
-        <!-- สัญลักษณ์นาฬิกาทรายเรืองแสง -->
         <g filter="url(#burnHourglassGlow)">
           <path d="M 80 28 L 120 28 Q 131 28 125 38 L 100 67 L 74 96 Q 68 106 80 106 L 120 106 Q 132 106 126 96 L 100 67 L 75 38 Q 69 28 80 28 Z"
                 fill="none" stroke="url(#burnGoldRing)" stroke-width="4.4" stroke-linejoin="round" />
@@ -158,11 +153,9 @@
           <circle cx="100" cy="67" r="4" fill="#FFFDF8" opacity="0.95" />
         </g>
 
-        <!-- ข้อความ BURN เบิร์น -->
         <text x="100" y="131" text-anchor="middle" fill="#FFFFFF" font-family="'Prompt', sans-serif" font-weight="800" font-style="italic" font-size="25" letter-spacing="1.5">BURN</text>
         <text x="100" y="156" text-anchor="middle" fill="url(#burnThaiGold)" font-family="'Prompt', sans-serif" font-weight="700" font-size="25" letter-spacing="0.5">เบิร์น</text>
 
-        <!-- ข้อความรองด้านล่าง -->
         <line x1="45" y1="167" x2="59" y2="167" stroke="#D9A36C" stroke-width="1" />
         <text x="100" y="169" text-anchor="middle" fill="#F3F4F6" font-family="'Prompt', sans-serif" font-weight="400" font-size="6.2" letter-spacing="0.7">KITCHEN &amp; STREET FOOD</text>
         <line x1="141" y1="167" x2="155" y2="167" stroke="#D9A36C" stroke-width="1" />
@@ -214,7 +207,6 @@
     <!-- Top Bar -->
     <header class="sticky top-0 z-30 bg-burn-bg/95 backdrop-blur border-b border-white/10 px-5 py-3 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <!-- โลโก้ BURN เบิร์น ขนาดกะทัดรัดบนแถบหัวเว็บ -->
         <div class="w-10 h-10 rounded-full shrink-0 overflow-hidden shadow">
           <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <circle cx="100" cy="100" r="95" fill="#090909" stroke="#E5B67E" stroke-width="4" />
@@ -278,13 +270,11 @@
           </button>
         </div>
 
-        <!-- Search Results List (กรณีพบหลายคนหรือกดดูทั้งหมด) -->
         <div id="searchResultsList" class="hidden space-y-2 pt-2 border-t border-white/10 max-h-60 overflow-y-auto"></div>
       </div>
 
       <!-- Selected Member & Add Points Form -->
       <div id="selectedMemberCard" class="hidden bg-burn-card border border-burn-gold/40 rounded-3xl p-5 space-y-5 shadow-xl">
-        <!-- Customer Profile Summary -->
         <div class="flex items-start justify-between pb-4 border-b border-white/10 gap-3">
           <div class="flex items-center gap-3 min-w-0">
             <img id="posMemberAvatar" src=""
@@ -297,7 +287,7 @@
                 <span id="posMemberBirthday" class="ml-1.5 text-[11px] text-neutral-400"></span>
               </p>
               <span id="posMemberTierBadge" class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-burn-gold/15 text-burn-gold border border-burn-gold/30">
-                BURN Silver (x1.0)
+                🥈 BURN Silver (x1.0)
               </span>
             </div>
           </div>
@@ -316,14 +306,13 @@
           <div class="flex items-center justify-between">
             <label class="text-xs font-semibold text-white">ยอดซื้อสุทธิ (บาท) <span class="text-burn-red">*</span></label>
             <div class="flex items-center gap-2">
-              <span class="text-[11px] text-burn-muted">100 บาท = 1 แต้ม</span>
+              <span id="posRateRuleBadge" class="text-[11px] text-burn-muted">100 บาท = 1 แต้ม</span>
               <button type="button" onclick="clearNetAmount()" class="text-[11px] text-burn-crimson hover:underline">ล้างยอด</button>
             </div>
           </div>
           <input type="number" id="posNetAmount" oninput="updatePointsPreview()" min="0" step="1" placeholder="ระบุยอดเงิน เช่น 650"
             class="w-full px-4 py-3.5 rounded-2xl bg-burn-elevated border border-white/15 text-xl font-bold text-white placeholder-neutral-600 focus:outline-none focus:border-burn-orange" />
 
-          <!-- Quick Amount Buttons -->
           <div class="grid grid-cols-4 gap-2">
             <button type="button" onclick="addQuickAmount(100)" class="py-2 rounded-xl bg-burn-elevated hover:bg-white/10 border border-white/10 text-xs font-semibold text-neutral-200">+100</button>
             <button type="button" onclick="addQuickAmount(300)" class="py-2 rounded-xl bg-burn-elevated hover:bg-white/10 border border-white/10 text-xs font-semibold text-neutral-200">+300</button>
@@ -331,7 +320,6 @@
             <button type="button" onclick="addQuickAmount(1000)" class="py-2 rounded-xl bg-burn-elevated hover:bg-white/10 border border-white/10 text-xs font-semibold text-neutral-200">+1,000</button>
           </div>
 
-          <!-- Points Calculation Preview -->
           <div class="p-3.5 rounded-2xl bg-black/50 border border-burn-orange/30 flex items-center justify-between">
             <div>
               <p class="text-xs text-burn-muted">แต้มที่จะได้รับรอบนี้</p>
@@ -352,7 +340,6 @@
           </div>
           <div id="posCrmTagsContainer" class="flex flex-wrap gap-2"></div>
 
-          <!-- Add Custom Tag -->
           <div class="flex gap-2 pt-1">
             <input type="text" id="customCrmTagInput" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomCrmTag();}" placeholder="เพิ่มแท็กใหม่ (เช่น ชอบเผ็ด, มาวันศุกร์)"
               class="flex-1 px-3 py-2 rounded-xl bg-burn-elevated border border-white/10 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-burn-orange" />
@@ -362,7 +349,6 @@
           </div>
         </div>
 
-        <!-- Submit Button -->
         <button id="posSubmitPointsBtn" onclick="submitAddPoints()" class="w-full py-4 rounded-2xl burn-gradient-btn text-white font-bold text-sm shadow-lg">
           บันทึกยอดขายและเพิ่มแต้ม
         </button>
@@ -383,7 +369,6 @@
         </button>
       </div>
 
-      <!-- Coupon Camera Scanner -->
       <div id="couponScannerWrapper" class="hidden bg-burn-card border border-burn-orange/40 rounded-3xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <span class="text-xs font-semibold text-burn-orange">กำลังเปิดกล้องสแกน QR คูปอง...</span>
@@ -392,7 +377,6 @@
         <div id="couponQrReader" class="w-full overflow-hidden rounded-2xl"></div>
       </div>
 
-      <!-- Coupon Code Form -->
       <div class="bg-burn-card border border-white/10 rounded-3xl p-5 space-y-4">
         <div>
           <label class="block text-xs font-medium text-burn-muted mb-1.5">รหัสคูปอง (Coupon Code)</label>
@@ -404,7 +388,6 @@
         </button>
       </div>
 
-      <!-- Verified Coupon Result Card -->
       <div id="verifiedCouponResult" class="hidden bg-emerald-950/40 border border-emerald-500/40 rounded-3xl p-5 space-y-3">
         <div class="flex items-center gap-2 text-emerald-400">
           <span class="text-xl">✅</span>
@@ -419,7 +402,6 @@
         </div>
       </div>
 
-      <!-- คำแนะนำการใช้งานสำหรับพนักงาน -->
       <div class="bg-burn-card/60 border border-white/5 rounded-2xl p-4 space-y-1.5 text-xs text-burn-muted">
         <p class="font-semibold text-neutral-300">💡 ขั้นตอนตรวจคูปองหน้าร้าน:</p>
         <p>1. ให้ลูกค้าเปิดเมนู <strong>"แลกสิทธิ์ &gt; คูปองของฉัน"</strong> ในหน้า LINE LIFF</p>
@@ -438,18 +420,13 @@
       </div>
 
       <div class="bg-burn-card border border-white/10 rounded-3xl p-5 space-y-4">
-        <!-- Target Tier -->
         <div>
           <label class="block text-xs font-semibold text-white mb-1.5">1. เลือกระดับสมาชิกเป้าหมาย (Member Tier)</label>
           <select id="bcTargetTier" onchange="updateBroadcastPreview()" class="w-full px-4 py-3 rounded-xl bg-burn-elevated border border-white/10 text-sm text-white focus:outline-none focus:border-burn-orange">
             <option value="ALL">ทุกระดับสมาชิก (All Tiers)</option>
-            <option value="BURN Silver">เฉพาะ BURN Silver</option>
-            <option value="BURN Gold">เฉพาะ BURN Gold</option>
-            <option value="BURN Black VIP">เฉพาะ BURN Black VIP</option>
           </select>
         </div>
 
-        <!-- Target CRM Tags -->
         <div>
           <div class="flex items-center justify-between mb-1.5">
             <label class="text-xs font-semibold text-white">2. กรองตามแท็กพฤติกรรม (CRM Tags)</label>
@@ -458,28 +435,24 @@
           <div id="bcTagsContainer" class="flex flex-wrap gap-2"></div>
         </div>
 
-        <!-- Promo Title -->
         <div>
           <label class="block text-xs font-semibold text-white mb-1.5">3. หัวข้อโปรโมชัน <span class="text-burn-red">*</span></label>
           <input type="text" id="bcTitle" oninput="updateBroadcastPreview()" placeholder="เช่น ศุกร์นี้สายปิ้งย่างห้ามพลาด! รับแต้มคูณ 2"
             class="w-full px-4 py-3 rounded-xl bg-burn-elevated border border-white/10 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-burn-orange" />
         </div>
 
-        <!-- Promo Subtitle -->
         <div>
           <label class="block text-xs font-semibold text-white mb-1.5">4. รายละเอียดข้อความ <span class="text-burn-red">*</span></label>
           <textarea id="bcSubtitle" oninput="updateBroadcastPreview()" rows="3" placeholder="ระบุรายละเอียดโปรโมชัน เงื่อนไข หรือช่วงเวลา..."
             class="w-full px-4 py-3 rounded-xl bg-burn-elevated border border-white/10 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-burn-orange"></textarea>
         </div>
 
-        <!-- Promo Image URL -->
         <div>
           <label class="block text-xs font-semibold text-white mb-1.5">5. ลิงก์รูปภาพแบนเนอร์ (ไม่บังคับ - ต้องขึ้นต้นด้วย https://)</label>
           <input type="url" id="bcImageUrl" oninput="updateBroadcastPreview()" placeholder="https://example.com/promo-banner.jpg"
             class="w-full px-4 py-3 rounded-xl bg-burn-elevated border border-white/10 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-burn-orange" />
         </div>
 
-        <!-- Button Text & URL -->
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-semibold text-white mb-1.5">ข้อความบนปุ่ม</label>
@@ -525,7 +498,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 4: แดชบอร์ด & ตั้งค่าระบบ (DASHBOARD, CRM, REWARDS & WHEEL)     -->
+    <!-- TAB 4: แดชบอร์ด & ตั้งค่าระบบ (DASHBOARD, TIERS, POINTS & REWARDS)  -->
     <!-- =================================================================== -->
     <section id="admin-tab-manage" class="hidden px-5 pt-5 space-y-5">
       <div class="flex items-center justify-between">
@@ -554,38 +527,33 @@
         </div>
       </div>
 
-      <!-- Tier Breakdown -->
+      <!-- Dynamic Tier Breakdown -->
       <div class="bg-burn-card border border-white/10 rounded-2xl p-4">
-        <p class="text-xs font-semibold text-white mb-2.5">สัดส่วนสมาชิกแต่ละระดับ (Member Tiers)</p>
-        <div class="grid grid-cols-3 gap-2 text-center text-xs">
-          <div class="p-2.5 rounded-xl bg-burn-elevated/70">
-            <p class="text-neutral-300">🥈 Silver</p>
-            <p id="statTierSilver" class="text-base font-bold text-white mt-0.5">0</p>
-          </div>
-          <div class="p-2.5 rounded-xl bg-burn-elevated/70">
-            <p class="text-burn-gold">🥇 Gold</p>
-            <p id="statTierGold" class="text-base font-bold text-burn-gold mt-0.5">0</p>
-          </div>
-          <div class="p-2.5 rounded-xl bg-gradient-to-r from-burn-orange/20 to-burn-red/20 border border-burn-orange/30">
-            <p class="text-burn-orange font-semibold">👑 Black VIP</p>
-            <p id="statTierVip" class="text-base font-bold text-white mt-0.5">0</p>
-          </div>
+        <div class="flex items-center justify-between mb-2.5">
+          <p class="text-xs font-semibold text-white">สัดส่วนสมาชิกแต่ละระดับ (Member Tiers)</p>
+          <button type="button" onclick="switchManageSubTab('tiers')" class="text-[11px] text-burn-orange hover:underline">
+            จัดการระดับ ▸
+          </button>
         </div>
+        <div id="dynamicTierBreakdownGrid" class="grid grid-cols-3 gap-2 text-center text-xs"></div>
       </div>
 
-      <!-- Manage Sub-tabs (4 Tabs: สมาชิก CRM, ของรางวัล, ตั้งค่าวงล้อ, ประวัติล่าสุด) -->
-      <div class="grid grid-cols-4 gap-1 p-1 rounded-xl bg-burn-card border border-white/10">
-        <button id="manageSubMembersBtn" onclick="switchManageSubTab('members')" class="py-2 rounded-lg text-[11px] font-semibold burn-gradient-btn text-white">
-          สมาชิก CRM
+      <!-- Manage Sub-tabs (5 Tabs: สมาชิก CRM, ระดับ & แต้ม, ของรางวัล, วงล้อ, ประวัติ) -->
+      <div class="grid grid-cols-5 gap-1 p-1 rounded-xl bg-burn-card border border-white/10">
+        <button id="manageSubMembersBtn" onclick="switchManageSubTab('members')" class="py-2 rounded-lg text-[10px] sm:text-[11px] font-semibold burn-gradient-btn text-white">
+          สมาชิก
         </button>
-        <button id="manageSubRewardsBtn" onclick="switchManageSubTab('rewards')" class="py-2 rounded-lg text-[11px] font-semibold text-burn-muted">
+        <button id="manageSubTiersBtn" onclick="switchManageSubTab('tiers')" class="py-2 rounded-lg text-[10px] sm:text-[11px] font-semibold text-burn-muted">
+          ระดับ &amp; แต้ม
+        </button>
+        <button id="manageSubRewardsBtn" onclick="switchManageSubTab('rewards')" class="py-2 rounded-lg text-[10px] sm:text-[11px] font-semibold text-burn-muted">
           ของรางวัล
         </button>
-        <button id="manageSubWheelBtn" onclick="switchManageSubTab('wheel')" class="py-2 rounded-lg text-[11px] font-semibold text-burn-muted">
-          ตั้งค่าวงล้อ
+        <button id="manageSubWheelBtn" onclick="switchManageSubTab('wheel')" class="py-2 rounded-lg text-[10px] sm:text-[11px] font-semibold text-burn-muted">
+          วงล้อ
         </button>
-        <button id="manageSubTxnsBtn" onclick="switchManageSubTab('txns')" class="py-2 rounded-lg text-[11px] font-semibold text-burn-muted">
-          ประวัติล่าสุด
+        <button id="manageSubTxnsBtn" onclick="switchManageSubTab('txns')" class="py-2 rounded-lg text-[10px] sm:text-[11px] font-semibold text-burn-muted">
+          ประวัติ
         </button>
       </div>
 
@@ -597,9 +565,6 @@
               class="flex-1 px-3.5 py-2 rounded-xl bg-burn-elevated border border-white/10 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-burn-orange" />
             <select id="crmDirectoryTierFilter" onchange="renderCrmMembersDirectory()" class="px-2.5 py-2 rounded-xl bg-burn-elevated border border-white/10 text-xs text-white focus:outline-none">
               <option value="ALL">ทุก Tier</option>
-              <option value="BURN Silver">Silver</option>
-              <option value="BURN Gold">Gold</option>
-              <option value="BURN Black VIP">Black VIP</option>
             </select>
           </div>
           <div class="flex items-center justify-between text-[11px] text-burn-muted">
@@ -610,7 +575,124 @@
         <div id="crmMembersDirectoryList" class="space-y-2.5"></div>
       </div>
 
-      <!-- Sub-tab 2: Rewards Manager -->
+      <!-- Sub-tab 2: Member Tiers & Point Calculation Rules Manager (NEW) -->
+      <div id="manage-sub-tiers" class="hidden space-y-5">
+
+        <!-- Section A: Point Calculation Rules Form -->
+        <div class="bg-burn-card border border-burn-orange/30 rounded-3xl p-4 sm:p-5 space-y-4">
+          <div>
+            <h3 class="text-xs sm:text-sm font-bold text-burn-orange">⚙️ ตั้งค่าการคำนวณแต้มและกติการะบบ</h3>
+            <p class="text-[11px] text-burn-muted mt-0.5">ปรับเปลี่ยนอัตราแลกแต้ม โบนัส และอายุแต้มได้ทันที</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] text-burn-muted mb-1">ยอดซื้อกี่บาท = 1 แต้มฐาน</label>
+              <input type="number" id="cfgBahtPerPoint" min="1" placeholder="100"
+                class="w-full px-3 py-2.5 rounded-xl bg-burn-elevated border border-white/10 text-xs font-bold text-white focus:outline-none focus:border-burn-orange" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-burn-muted mb-1">ยอดซื้อขั้นต่ำที่ได้รับแต้ม (บาท)</label>
+              <input type="number" id="cfgMinPurchaseAmount" min="0" placeholder="100"
+                class="w-full px-3 py-2.5 rounded-xl bg-burn-elevated border border-white/10 text-xs font-bold text-white focus:outline-none focus:border-burn-orange" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-burn-muted mb-1">เช็คอินรายวัน (แต้ม/วัน)</label>
+              <input type="number" id="cfgCheckinPoints" min="1" placeholder="1"
+                class="w-full px-3 py-2.5 rounded-xl bg-burn-elevated border border-white/10 text-xs font-bold text-white focus:outline-none focus:border-burn-orange" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-burn-muted mb-1">ค่าหมุนวงล้อ (แต้ม/ครั้ง)</label>
+              <input type="number" id="cfgWheelSpinCost" min="0" placeholder="5"
+                class="w-full px-3 py-2.5 rounded-xl bg-burn-elevated border border-white/10 text-xs font-bold text-white focus:outline-none focus:border-burn-orange" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-burn-muted mb-1">โบนัสชวนเพื่อนสำเร็จ (แต้ม)</label>
+              <input type="number" id="cfgReferralBonusPoints" min="0" placeholder="5"
+                class="w-full px-3 py-2.5 rounded-xl bg-burn-elevated border border-white/10 text-xs font-bold text-white focus:outline-none focus:border-burn-orange" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-burn-muted mb-1">อายุของแต้ม (วัน)</label>
+              <input type="number" id="cfgPointsExpiryDays" min="1" placeholder="365"
+                class="w-full px-3 py-2.5 rounded-xl bg-burn-elevated border border-white/10 text-xs font-bold text-white focus:outline-none focus:border-burn-orange" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-burn-muted mb-1">แต้มพิเศษวันเกิด (แต้ม)</label>
+              <input type="number" id="cfgBirthdayBonusPoints" min="0" placeholder="15"
+                class="w-full px-3 py-2.5 rounded-xl bg-burn-elevated border border-white/10 text-xs font-bold text-white focus:outline-none focus:border-burn-orange" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-burn-muted mb-1">คูปองของขวัญวันเกิด</label>
+              <input type="text" id="cfgBirthdayCouponTitle" placeholder="ฟรี! เมนูพิเศษประจำวันเกิด"
+                class="w-full px-3 py-2.5 rounded-xl bg-burn-elevated border border-white/10 text-xs text-white focus:outline-none focus:border-burn-orange" />
+            </div>
+          </div>
+
+          <button id="savePointSettingsBtn" onclick="submitSavePointSettings()" class="w-full py-3 rounded-xl burn-gradient-btn text-xs font-bold text-white shadow">
+            💾 บันทึกการตั้งค่าการคำนวณแต้ม
+          </button>
+        </div>
+
+        <!-- Section B: Add / Edit / Delete Member Tiers -->
+        <div class="bg-burn-card border border-burn-gold/30 rounded-3xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 id="tierFormHeading" class="text-xs sm:text-sm font-bold text-burn-gold">+ เพิ่มระดับสมาชิกใหม่ (Member Tier)</h3>
+              <p class="text-[11px] text-burn-muted">กำหนดเกณฑ์แต้มสะสมตลอดชีพและตัวคูณแต้มของแต่ละระดับ</p>
+            </div>
+            <button type="button" onclick="resetTierForm()" class="text-[11px] text-burn-muted hover:text-white">ล้างฟอร์ม</button>
+          </div>
+
+          <input type="hidden" id="editTierId" />
+
+          <div class="grid grid-cols-1 gap-3">
+            <div class="grid grid-cols-4 gap-2">
+              <div>
+                <label class="block text-[10px] text-burn-muted mb-1">ไอคอน</label>
+                <input type="text" id="tierIconInput" value="👑" maxlength="4" placeholder="👑"
+                  class="w-full px-3 py-2.5 rounded-xl bg-burn-elevated border border-white/10 text-center text-sm text-white focus:outline-none focus:border-burn-orange" />
+              </div>
+              <div class="col-span-3">
+                <label class="block text-[10px] text-burn-muted mb-1">ชื่อระดับสมาชิก <span class="text-burn-red">*</span></label>
+                <input type="text" id="tierNameInput" placeholder="เช่น BURN Platinum หรือ BURN Diamond"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-burn-elevated border border-white/10 text-xs text-white focus:outline-none focus:border-burn-orange" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-[10px] text-burn-muted mb-1">แต้มสะสมขั้นต่ำ</label>
+                <input type="number" id="tierMinPointsInput" min="0" step="1" placeholder="300"
+                  class="w-full px-3 py-2 rounded-xl bg-burn-elevated border border-white/10 text-xs font-bold text-white focus:outline-none focus:border-burn-orange" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-burn-muted mb-1">ตัวคูณแต้ม (x)</label>
+                <input type="number" id="tierMultiplierInput" min="0.1" step="0.1" placeholder="2.0"
+                  class="w-full px-3 py-2 rounded-xl bg-burn-elevated border border-white/10 text-xs font-bold text-burn-gold focus:outline-none focus:border-burn-orange" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-burn-muted mb-1">สีประจำระดับ</label>
+                <div class="flex items-center gap-2 bg-burn-elevated border border-white/10 rounded-xl px-2.5 py-1.5">
+                  <input type="color" id="tierColorInput" value="#FF6B00" class="w-6 h-6 rounded bg-transparent border-0 cursor-pointer" />
+                  <span class="text-[10px] text-burn-muted">เลือกสี</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button id="saveTierBtn" onclick="submitSaveTier()" class="w-full py-3 rounded-xl burn-gradient-btn text-xs font-bold text-white shadow">
+            บันทึกระดับสมาชิก
+          </button>
+
+          <!-- Current Tiers List -->
+          <div class="pt-3 border-t border-white/10 space-y-2.5">
+            <p class="text-xs font-semibold text-white">รายการระดับสมาชิกปัจจุบัน (เรียงตามแต้มขั้นต่ำ)</p>
+            <div id="adminTiersList" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-tab 3: Rewards Manager -->
       <div id="manage-sub-rewards" class="hidden space-y-4">
         <div class="bg-burn-card border border-white/10 rounded-3xl p-4 space-y-3">
           <div class="flex items-center justify-between">
@@ -653,7 +735,7 @@
         <div id="adminRewardsList" class="space-y-2.5"></div>
       </div>
 
-      <!-- Sub-tab 3: Lucky Wheel Manager -->
+      <!-- Sub-tab 4: Lucky Wheel Manager -->
       <div id="manage-sub-wheel" class="hidden space-y-3">
         <div class="bg-burn-card border border-white/10 rounded-3xl p-4 space-y-3">
           <div class="flex items-center justify-between">
@@ -672,7 +754,7 @@
         </div>
       </div>
 
-      <!-- Sub-tab 4: Recent Transactions -->
+      <!-- Sub-tab 5: Recent Transactions -->
       <div id="manage-sub-txns" class="hidden space-y-2.5">
         <div class="flex items-center justify-between bg-burn-card border border-white/10 rounded-2xl px-3.5 py-2.5">
           <span class="text-xs font-semibold text-white">กรองประเภทรายการ</span>
@@ -725,7 +807,6 @@
   <!-- ===================================================================== -->
   <!-- 3. MODALS (ALERT, CONFIRMATION & PWA INSTALL GUIDE)                   -->
   <!-- ===================================================================== -->
-  <!-- Toast / Feedback Modal -->
   <div id="adminAlertModal" onclick="this.classList.add('hidden')" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-6">
     <div onclick="event.stopPropagation()" class="bg-burn-card border border-white/15 rounded-3xl p-6 max-w-xs w-full text-center space-y-4">
       <div id="adminAlertIcon" class="text-4xl">✅</div>
@@ -735,15 +816,14 @@
     </div>
   </div>
 
-  <!-- Custom Confirm Modal (แทน confirm() มาตรฐาน) -->
   <div id="adminConfirmModal" onclick="closeConfirmModal()" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-6">
     <div onclick="event.stopPropagation()" class="bg-burn-card border border-burn-orange/40 rounded-3xl p-6 max-w-xs w-full text-center space-y-4">
-      <div class="text-4xl">📣</div>
+      <div id="adminConfirmIcon" class="text-4xl">📣</div>
       <h3 id="adminConfirmTitle" class="text-base font-bold text-white">ยืนยันการทำรายการ</h3>
       <p id="adminConfirmMsg" class="text-xs text-burn-muted leading-relaxed whitespace-pre-line">-</p>
       <div class="grid grid-cols-2 gap-2.5 pt-1">
         <button onclick="closeConfirmModal()" class="py-2.5 rounded-xl bg-burn-elevated text-xs font-semibold text-neutral-300">ยกเลิก</button>
-        <button id="adminConfirmProceedBtn" class="py-2.5 rounded-xl burn-gradient-btn text-xs font-bold text-white">ยืนยันส่งเลย</button>
+        <button id="adminConfirmProceedBtn" class="py-2.5 rounded-xl burn-gradient-btn text-xs font-bold text-white">ยืนยัน</button>
       </div>
     </div>
   </div>
@@ -767,7 +847,6 @@
         </div>
       </div>
 
-      <!-- แจ้งเตือนกรณีเปิดลิงก์ผ่านแอป LINE -->
       <div id="lineBrowserWarning" class="hidden p-3.5 rounded-2xl bg-burn-red/15 border border-burn-crimson/40 space-y-2">
         <p class="text-xs font-bold text-burn-crimson">⚠️ คุณกำลังเปิดลิงก์ผ่านแชท LINE</p>
         <p class="text-[11px] text-neutral-300 leading-relaxed">
@@ -778,14 +857,12 @@
         </button>
       </div>
 
-      <!-- ปุ่มติดตั้งอัตโนมัติ (Android / Chrome) -->
       <div id="nativeInstallSection" class="hidden">
         <button onclick="triggerNativeInstall()" class="w-full py-3.5 rounded-2xl burn-gradient-btn text-white font-bold text-xs shadow-lg">
           📲 กดติดตั้งแอป BURN STAFF ทันที
         </button>
       </div>
 
-      <!-- คู่มือสำหรับ iPhone / iPad (Safari) -->
       <div id="iosInstallGuide" class="p-3.5 rounded-2xl bg-burn-elevated/80 border border-white/10 space-y-2 text-xs">
         <p class="font-bold text-[#F2C288]">🍎 สำหรับ iPhone / iPad (Safari):</p>
         <ol class="list-decimal list-inside space-y-1.5 text-[11px] text-neutral-300">
@@ -795,7 +872,6 @@
         </ol>
       </div>
 
-      <!-- คู่มือสำหรับ Android (Chrome) -->
       <div id="androidInstallGuide" class="p-3.5 rounded-2xl bg-burn-elevated/80 border border-white/10 space-y-2 text-xs">
         <p class="font-bold text-burn-orange">🤖 สำหรับ Android (Google Chrome):</p>
         <ol class="list-decimal list-inside space-y-1.5 text-[11px] text-neutral-300">
@@ -842,6 +918,18 @@
       availableTags: [...DEFAULT_CRM_TAGS],
       broadcastSelectedTags: [],
       allMembersCache: [],
+      tiers: [],
+      tierCounts: {},
+      pointConfig: {
+        bahtPerPoint: 100,
+        minPurchaseAmount: 100,
+        checkinPoints: 1,
+        wheelSpinCost: 5,
+        referralBonusPoints: 5,
+        pointsExpiryDays: 365,
+        birthdayBonusPoints: 15,
+        birthdayCouponTitle: 'ฟรี! เมนูพิเศษประจำวันเกิด 1 จาน'
+      },
       rewards: [],
       wheelSlices: [],
       recentTransactions: [],
@@ -859,7 +947,7 @@
     }
 
     // =========================================================================
-    // 1. PIN LOGIN LOGIC (รองรับทั้งปุ่มกดบนหน้าจอและคีย์บอร์ด)
+    // 1. PIN LOGIN LOGIC
     // =========================================================================
     function updatePinDots() {
       for (let i = 0; i < 6; i++) {
@@ -1090,19 +1178,21 @@
       adminState.selectedMember = member;
       adminState.selectedMemberTags = Array.isArray(member.tags) ? [...member.tags] : [];
 
-      // รวมแท็กของลูกค้าเข้ากับรายการแท็กทั้งหมดที่มี
       adminState.selectedMemberTags.forEach(tag => {
         if (!adminState.availableTags.includes(tag)) {
           adminState.availableTags.push(tag);
         }
       });
 
+      const bahtPerPoint = adminState.pointConfig.bahtPerPoint || 100;
+      document.getElementById('posRateRuleBadge').innerText = `${bahtPerPoint} บาท = 1 แต้ม`;
+
       document.getElementById('selectedMemberCard').classList.remove('hidden');
       document.getElementById('posMemberAvatar').src = member.pictureUrl || 'https://ui-avatars.com/api/?name=BURN&background=FF6B00&color=fff';
       document.getElementById('posMemberName').innerText = member.displayName;
       document.getElementById('posMemberPhone').innerText = member.phone;
       document.getElementById('posMemberBirthday').innerText = member.birthday ? `🎂 ${member.birthday}` : '';
-      document.getElementById('posMemberTierBadge').innerText = `👑 ${member.tier} (x${Number(member.multiplier).toFixed(1)})`;
+      document.getElementById('posMemberTierBadge').innerText = `${member.tierIcon || '👑'} ${member.tier} (x${Number(member.multiplier).toFixed(1)})`;
       document.getElementById('posMemberPoints').innerText = Number(member.points).toLocaleString();
       document.getElementById('posMemberLifetime').innerText = Number(member.lifetimePoints).toLocaleString();
 
@@ -1134,7 +1224,8 @@
       const m = adminState.selectedMember;
       if (!m) return;
       const amount = Number(document.getElementById('posNetAmount').value) || 0;
-      const basePts = Math.floor(amount / 100);
+      const bahtPerPoint = adminState.pointConfig.bahtPerPoint || 100;
+      const basePts = Math.floor(amount / bahtPerPoint);
       const mult = Number(m.multiplier) || 1.0;
       const totalEarned = Math.floor(basePts * mult);
 
@@ -1189,8 +1280,9 @@
       if (!m) return;
 
       const netAmount = Number(document.getElementById('posNetAmount').value) || 0;
-      if (netAmount < 100) {
-        showAdminAlert('⚠️', 'ยอดซื้อไม่ถึงเกณฑ์', 'ยอดซื้อสุทธิขั้นต่ำ 100 บาทจึงจะได้รับแต้มสะสมครับ');
+      const minPurchase = adminState.pointConfig.minPurchaseAmount || 100;
+      if (netAmount < minPurchase) {
+        showAdminAlert('⚠️', 'ยอดซื้อไม่ถึงเกณฑ์', `ยอดซื้อสุทธิขั้นต่ำ ${minPurchase.toLocaleString()} บาทจึงจะได้รับแต้มสะสมครับ`);
         return;
       }
 
@@ -1208,13 +1300,13 @@
         });
 
         if (res.status === 'ok') {
+          const bonusPts = adminState.pointConfig.referralBonusPoints || 5;
           let extraNote = '';
           if (res.isTierUp) extraNote += `\n🎊 เลื่อนระดับสมาชิกเป็น ${res.newTier}!`;
-          if (res.referralTriggered) extraNote += `\n🎁 ปลดล็อกโบนัสชวนเพื่อน +5 แต้มสำเร็จ!`;
+          if (res.referralTriggered) extraNote += `\n🎁 ปลดล็อกโบนัสชวนเพื่อน +${bonusPts} แต้มสำเร็จ!`;
 
           showAdminAlert('🔥', 'บันทึกแต้มสำเร็จ!', `${res.message}\nยอดแต้มคงเหลือใหม่: ${res.newPoints} แต้ม${extraNote}`);
 
-          // อัปเดตข้อมูลสมาชิกบนหน้าจอทันที
           adminState.selectedMember.points = res.newPoints;
           adminState.selectedMember.tier = res.newTier;
           adminState.selectedMember.tags = [...adminState.selectedMemberTags];
@@ -1383,8 +1475,10 @@
         : 'ทุกกลุ่มพฤติกรรม';
 
       openConfirmModal(
+        '📣',
         'ยืนยันส่ง Flex Broadcast?',
         `เป้าหมาย: ${tierLabel} | แท็ก: ${tagLabel}\nหัวข้อ: "${title}"`,
+        'ยืนยันส่งเลย',
         executeSendBroadcast
       );
     }
@@ -1424,7 +1518,7 @@
     }
 
     // =========================================================================
-    // 5. DASHBOARD STATS, CRM DIRECTORY, REWARDS MANAGER & WHEEL SETTINGS
+    // 5. DASHBOARD STATS, TIERS & POINT CONFIG, CRM DIRECTORY, REWARDS & WHEEL
     // =========================================================================
     async function loadAdminDashboard() {
       try {
@@ -1441,10 +1535,18 @@
         document.getElementById('statTodayIssued').innerText = '+' + (stats.todayIssued || 0).toLocaleString();
         document.getElementById('statTodayRedeemed').innerText = (stats.todayRedeemed || 0).toLocaleString();
 
-        const tiers = stats.tierCounts || {};
-        document.getElementById('statTierSilver').innerText = (tiers['BURN Silver'] || 0).toLocaleString();
-        document.getElementById('statTierGold').innerText = (tiers['BURN Gold'] || 0).toLocaleString();
-        document.getElementById('statTierVip').innerText = (tiers['BURN Black VIP'] || 0).toLocaleString();
+        // Tiers & Tier Counts
+        adminState.tiers = res.tiers || [];
+        adminState.tierCounts = stats.tierCounts || {};
+        renderDynamicTierSelectorsAndBreakdown();
+        renderAdminTiersList();
+
+        // Point Calculation Settings
+        if (res.pointConfig) {
+          adminState.pointConfig = res.pointConfig;
+          populatePointSettingsForm();
+          document.getElementById('posRateRuleBadge').innerText = `${adminState.pointConfig.bahtPerPoint} บาท = 1 แต้ม`;
+        }
 
         // Tags
         if (Array.isArray(res.availableTags) && res.availableTags.length > 0) {
@@ -1464,6 +1566,245 @@
       } catch (err) {
         console.error('Dashboard load error:', err);
       }
+    }
+
+    function renderDynamicTierSelectorsAndBreakdown() {
+      const tiers = adminState.tiers;
+      const counts = adminState.tierCounts || {};
+
+      // 1. Dashboard Breakdown Grid
+      const grid = document.getElementById('dynamicTierBreakdownGrid');
+      if (grid) {
+        grid.innerHTML = tiers.map(t => {
+          const cnt = counts[t.name] || 0;
+          return `
+            <div class="p-2.5 rounded-xl bg-burn-elevated/70 border border-white/5">
+              <p class="truncate font-medium" style="color:${t.color || '#F8F9FA'}">${t.icon || '🏅'} ${t.name}</p>
+              <p class="text-base font-bold text-white mt-0.5">${cnt.toLocaleString()}</p>
+              <p class="text-[9px] text-burn-muted">x${Number(t.multiplier).toFixed(1)}</p>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 2. Broadcast Target Tier Dropdown
+      const bcSelect = document.getElementById('bcTargetTier');
+      if (bcSelect) {
+        const prevVal = bcSelect.value;
+        bcSelect.innerHTML = `<option value="ALL">ทุกระดับสมาชิก (All Tiers)</option>` +
+          tiers.map(t => `<option value="${t.name}">เฉพาะ ${t.icon || ''} ${t.name} (x${Number(t.multiplier).toFixed(1)})</option>`).join('');
+        if ([...bcSelect.options].some(o => o.value === prevVal)) {
+          bcSelect.value = prevVal;
+        }
+      }
+
+      // 3. CRM Directory Tier Filter Dropdown
+      const crmSelect = document.getElementById('crmDirectoryTierFilter');
+      if (crmSelect) {
+        const prevFilter = crmSelect.value;
+        crmSelect.innerHTML = `<option value="ALL">ทุก Tier</option>` +
+          tiers.map(t => `<option value="${t.name}">${t.icon || ''} ${t.name}</option>`).join('');
+        if ([...crmSelect.options].some(o => o.value === prevFilter)) {
+          crmSelect.value = prevFilter;
+        }
+      }
+    }
+
+    function populatePointSettingsForm() {
+      const c = adminState.pointConfig;
+      document.getElementById('cfgBahtPerPoint').value = c.bahtPerPoint;
+      document.getElementById('cfgMinPurchaseAmount').value = c.minPurchaseAmount;
+      document.getElementById('cfgCheckinPoints').value = c.checkinPoints;
+      document.getElementById('cfgWheelSpinCost').value = c.wheelSpinCost;
+      document.getElementById('cfgReferralBonusPoints').value = c.referralBonusPoints;
+      document.getElementById('cfgPointsExpiryDays').value = c.pointsExpiryDays;
+      document.getElementById('cfgBirthdayBonusPoints').value = c.birthdayBonusPoints;
+      document.getElementById('cfgBirthdayCouponTitle').value = c.birthdayCouponTitle;
+    }
+
+    async function submitSavePointSettings() {
+      const btn = document.getElementById('savePointSettingsBtn');
+      btn.disabled = true;
+      btn.innerText = 'กำลังบันทึกการตั้งค่า...';
+
+      try {
+        const res = await callAdminApi({
+          action: 'adminSavePointSettings',
+          pin: adminState.verifiedPin,
+          pointConfig: {
+            bahtPerPoint: Number(document.getElementById('cfgBahtPerPoint').value) || 100,
+            minPurchaseAmount: Number(document.getElementById('cfgMinPurchaseAmount').value) || 0,
+            checkinPoints: Number(document.getElementById('cfgCheckinPoints').value) || 1,
+            wheelSpinCost: Number(document.getElementById('cfgWheelSpinCost').value) || 0,
+            referralBonusPoints: Number(document.getElementById('cfgReferralBonusPoints').value) || 0,
+            pointsExpiryDays: Number(document.getElementById('cfgPointsExpiryDays').value) || 365,
+            birthdayBonusPoints: Number(document.getElementById('cfgBirthdayBonusPoints').value) || 0,
+            birthdayCouponTitle: document.getElementById('cfgBirthdayCouponTitle').value.trim()
+          }
+        });
+
+        if (res.status === 'ok') {
+          showAdminAlert('✅', 'บันทึกการตั้งค่าสำเร็จ', res.message);
+          await loadAdminDashboard();
+          updatePointsPreview();
+        } else {
+          showAdminAlert('⚠️', 'เกิดข้อผิดพลาด', res.message || 'ไม่สามารถบันทึกการตั้งค่าได้');
+        }
+      } finally {
+        btn.disabled = false;
+        btn.innerText = '💾 บันทึกการตั้งค่าการคำนวณแต้ม';
+      }
+    }
+
+    function renderAdminTiersList() {
+      const container = document.getElementById('adminTiersList');
+      if (!container) return;
+
+      if (adminState.tiers.length === 0) {
+        container.innerHTML = '<p class="text-center text-xs text-burn-muted py-4">ยังไม่มีข้อมูลระดับสมาชิก</p>';
+        return;
+      }
+
+      container.innerHTML = adminState.tiers.map((t, idx) => {
+        const nextTier = adminState.tiers[idx + 1];
+        const rangeLabel = nextTier
+          ? `${t.minPoints.toLocaleString()} – ${(nextTier.minPoints - 1).toLocaleString()} แต้ม`
+          : `${t.minPoints.toLocaleString()} แต้มขึ้นไป`;
+
+        return `
+          <div class="bg-burn-elevated/80 border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0 border"
+                   style="background-color:${t.color}22; border-color:${t.color}55;">
+                ${t.icon || '🏅'}
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs font-bold truncate" style="color:${t.color || '#FFFFFF'}">${t.name}</p>
+                <p class="text-[11px] text-burn-muted">เกณฑ์: <strong class="text-white">${rangeLabel}</strong></p>
+                <p class="text-[10px] text-burn-gold font-semibold">ตัวคูณแต้ม: x${Number(t.multiplier).toFixed(1)}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="editTierByIndex(${idx})"
+                class="px-2.5 py-1.5 rounded-xl bg-burn-bg border border-white/15 text-[11px] font-semibold text-white hover:border-burn-orange">
+                แก้ไข
+              </button>
+              <button type="button" onclick="confirmDeleteTier(${idx})"
+                class="px-2.5 py-1.5 rounded-xl bg-burn-red/15 border border-burn-crimson/30 text-[11px] font-semibold text-burn-crimson hover:bg-burn-red/25">
+                ลบ
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function editTierByIndex(index) {
+      const tier = adminState.tiers[index];
+      if (!tier) return;
+      document.getElementById('tierFormHeading').innerText = `✏️ แก้ไขระดับสมาชิก (${tier.name})`;
+      document.getElementById('editTierId').value = tier.id;
+      document.getElementById('tierIconInput').value = tier.icon || '👑';
+      document.getElementById('tierNameInput').value = tier.name;
+      document.getElementById('tierMinPointsInput').value = tier.minPoints;
+      document.getElementById('tierMultiplierInput').value = tier.multiplier;
+      document.getElementById('tierColorInput').value = tier.color || '#FF6B00';
+      document.getElementById('tierNameInput').focus();
+    }
+
+    function resetTierForm() {
+      document.getElementById('tierFormHeading').innerText = '+ เพิ่มระดับสมาชิกใหม่ (Member Tier)';
+      document.getElementById('editTierId').value = '';
+      document.getElementById('tierIconInput').value = '👑';
+      document.getElementById('tierNameInput').value = '';
+      document.getElementById('tierMinPointsInput').value = '';
+      document.getElementById('tierMultiplierInput').value = '';
+      document.getElementById('tierColorInput').value = '#FF6B00';
+    }
+
+    async function submitSaveTier() {
+      const name = document.getElementById('tierNameInput').value.trim();
+      const minPointsRaw = document.getElementById('tierMinPointsInput').value;
+      const multiplier = Number(document.getElementById('tierMultiplierInput').value);
+
+      if (!name) {
+        showAdminAlert('⚠️', 'ข้อมูลไม่ครบถ้วน', 'กรุณากรอกชื่อระดับสมาชิกครับ');
+        return;
+      }
+      if (minPointsRaw === '' || Number(minPointsRaw) < 0) {
+        showAdminAlert('⚠️', 'ข้อมูลไม่ถูกต้อง', 'กรุณากรอกแต้มสะสมขั้นต่ำ (0 ขึ้นไป)');
+        return;
+      }
+      if (!multiplier || multiplier <= 0) {
+        showAdminAlert('⚠️', 'ข้อมูลไม่ถูกต้อง', 'กรุณากรอกตัวคูณแต้มมากกว่า 0 (เช่น 1.0, 1.2, 1.5, 2.0)');
+        return;
+      }
+
+      const btn = document.getElementById('saveTierBtn');
+      btn.disabled = true;
+      btn.innerText = 'กำลังบันทึกระดับสมาชิก...';
+
+      try {
+        const res = await callAdminApi({
+          action: 'adminSaveTier',
+          pin: adminState.verifiedPin,
+          tier: {
+            id: document.getElementById('editTierId').value.trim(),
+            name: name,
+            minPoints: Number(minPointsRaw),
+            multiplier: multiplier,
+            icon: document.getElementById('tierIconInput').value.trim() || '🏅',
+            color: document.getElementById('tierColorInput').value
+          }
+        });
+
+        if (res.status === 'ok') {
+          showAdminAlert('👑', 'บันทึกสำเร็จ', res.message);
+          resetTierForm();
+          await loadAdminDashboard();
+          await loadAllMembersDirectory(false);
+        } else {
+          showAdminAlert('⚠️', 'เกิดข้อผิดพลาด', res.message || 'ไม่สามารถบันทึกระดับสมาชิกได้');
+        }
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'บันทึกระดับสมาชิก';
+      }
+    }
+
+    function confirmDeleteTier(index) {
+      const tier = adminState.tiers[index];
+      if (!tier) return;
+      if (adminState.tiers.length <= 1) {
+        showAdminAlert('⚠️', 'ไม่สามารถลบได้', 'ระบบต้องมีระดับสมาชิกอย่างน้อย 1 ระดับครับ');
+        return;
+      }
+
+      openConfirmModal(
+        '🗑️',
+        `ลบระดับ "${tier.name}"?`,
+        'เมื่อลบระดับนี้ ระบบจะคำนวณระดับสมาชิกใหม่ให้ลูกค้าทุกคนอัตโนมัติตามเกณฑ์ที่เหลืออยู่',
+        'ยืนยันการลบ',
+        async () => {
+          closeConfirmModal();
+          const res = await callAdminApi({
+            action: 'adminDeleteTier',
+            pin: adminState.verifiedPin,
+            tierId: tier.id
+          });
+
+          if (res.status === 'ok') {
+            showAdminAlert('✅', 'ลบระดับสมาชิกสำเร็จ', res.message);
+            if (document.getElementById('editTierId').value === tier.id) {
+              resetTierForm();
+            }
+            await loadAdminDashboard();
+            await loadAllMembersDirectory(false);
+          } else {
+            showAdminAlert('⚠️', 'ลบไม่สำเร็จ', res.message || 'เกิดข้อผิดพลาด');
+          }
+        }
+      );
     }
 
     async function loadAllMembersDirectory(showToast = false) {
@@ -1526,7 +1867,7 @@
                    alt="${m.displayName}" class="w-10 h-10 rounded-full object-cover shrink-0 border border-white/15" />
               <div class="min-w-0">
                 <p class="text-xs font-bold text-white truncate">${m.displayName}</p>
-                <p class="text-[11px] text-burn-muted">${m.phone} • <span class="text-burn-gold">${m.tier}</span></p>
+                <p class="text-[11px] text-burn-muted">${m.phone} • <span class="text-burn-gold">${m.tierIcon || ''} ${m.tier}</span></p>
                 <p class="text-[10px] text-neutral-400">คงเหลือ <strong class="text-white">${m.points}</strong> แต้ม (ตลอดชีพ ${m.lifetimePoints})</p>
                 ${tagsHtml}
               </div>
@@ -1819,6 +2160,7 @@
     function switchManageSubTab(sub) {
       const tabs = {
         members: { panel: 'manage-sub-members', btn: 'manageSubMembersBtn' },
+        tiers: { panel: 'manage-sub-tiers', btn: 'manageSubTiersBtn' },
         rewards: { panel: 'manage-sub-rewards', btn: 'manageSubRewardsBtn' },
         wheel: { panel: 'manage-sub-wheel', btn: 'manageSubWheelBtn' },
         txns: { panel: 'manage-sub-txns', btn: 'manageSubTxnsBtn' }
@@ -1826,11 +2168,11 @@
 
       Object.keys(tabs).forEach(key => {
         document.getElementById(tabs[key].panel).classList.add('hidden');
-        document.getElementById(tabs[key].btn).className = 'py-2 rounded-lg text-[11px] font-semibold text-burn-muted';
+        document.getElementById(tabs[key].btn).className = 'py-2 rounded-lg text-[10px] sm:text-[11px] font-semibold text-burn-muted';
       });
 
       document.getElementById(tabs[sub].panel).classList.remove('hidden');
-      document.getElementById(tabs[sub].btn).className = 'py-2 rounded-lg text-[11px] font-semibold burn-gradient-btn text-white';
+      document.getElementById(tabs[sub].btn).className = 'py-2 rounded-lg text-[10px] sm:text-[11px] font-semibold burn-gradient-btn text-white';
 
       if (sub === 'members' && adminState.allMembersCache.length === 0) {
         loadAllMembersDirectory(false);
@@ -1844,10 +2186,12 @@
       document.getElementById('adminAlertModal').classList.remove('hidden');
     }
 
-    function openConfirmModal(title, message, onProceed) {
+    function openConfirmModal(icon, title, message, confirmLabel, onProceed) {
+      document.getElementById('adminConfirmIcon').innerText = icon || '📣';
       document.getElementById('adminConfirmTitle').innerText = title;
       document.getElementById('adminConfirmMsg').innerText = message;
       const proceedBtn = document.getElementById('adminConfirmProceedBtn');
+      proceedBtn.innerText = confirmLabel || 'ยืนยัน';
       proceedBtn.onclick = onProceed;
       document.getElementById('adminConfirmModal').classList.remove('hidden');
     }
@@ -1868,11 +2212,9 @@
       const ctx = canvas.getContext('2d');
       const s = size / 200;
 
-      // พื้นหลังดำสนิทเต็มกรอบสำหรับไอคอนมือถือ
       ctx.fillStyle = '#070707';
       ctx.fillRect(0, 0, size, size);
 
-      // วงกลมด้านในพร้อมขอบทองแชมเปญ
       const bgGrad = ctx.createRadialGradient(100 * s, 90 * s, 10 * s, 100 * s, 100 * s, 94 * s);
       bgGrad.addColorStop(0, '#1E1711');
       bgGrad.addColorStop(0.7, '#0B0B0B');
@@ -1891,7 +2233,6 @@
       ctx.strokeStyle = goldGrad;
       ctx.stroke();
 
-      // สะเก็ดไฟสีส้ม
       const sparks = [
         [36, 134], [28, 150], [45, 164],
         [164, 128], [173, 143], [155, 156], [137, 171]
@@ -1903,7 +2244,6 @@
         ctx.fill();
       });
 
-      // รูปทรงนาฬิกาทรายเรืองแสง
       ctx.save();
       ctx.shadowColor = '#F5C78E';
       ctx.shadowBlur = 10 * s;
@@ -1926,13 +2266,11 @@
       ctx.stroke();
       ctx.restore();
 
-      // ข้อความ BURN
       ctx.fillStyle = '#FFFFFF';
       ctx.font = `italic 800 ${26 * s}px Prompt, sans-serif`;
       ctx.textAlign = 'center';
       ctx.fillText('BURN', 100 * s, 134 * s);
 
-      // ข้อความ เบิร์น
       ctx.fillStyle = '#E5B074';
       ctx.font = `700 ${26 * s}px Prompt, sans-serif`;
       ctx.fillText('เบิร์น', 100 * s, 160 * s);
@@ -1969,7 +2307,6 @@
         const manifestEl = document.getElementById('dynamicManifest');
         if (manifestEl) manifestEl.href = URL.createObjectURL(blob);
 
-        // ซ่อนปุ่มติดตั้งหากเปิดใช้งานจากไอคอนแอปหน้าโฮมแล้ว
         const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
         if (isStandalone) {
           document.getElementById('loginInstallAppBtn')?.classList.add('hidden');
@@ -2019,7 +2356,6 @@
       showAdminAlert('📋', 'คัดลอกลิงก์แล้ว', 'นำลิงก์ไปเปิดใน Safari หรือ Google Chrome เพื่อเพิ่มไอคอน BURN STAFF ไว้บนหน้าจอมือถือได้เลยครับ');
     }
 
-    // Auto-restore PIN session & Initialize BURN STAFF PWA
     window.addEventListener('DOMContentLoaded', async () => {
       setupBurnStaffPwa();
       const savedPin = sessionStorage.getItem('BURN_ADMIN_PIN');
