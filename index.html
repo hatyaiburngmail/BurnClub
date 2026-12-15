@@ -57,7 +57,6 @@
       overscroll-behavior-y: none;
     }
 
-    /* บัตรสมาชิก Black Card พร้อมขอบไล่เฉดสีส้ม-แดง-ทองแชมเปญและแสงเรือง */
     .burn-black-card {
       position: relative;
       background: radial-gradient(circle at top right, rgba(255, 107, 0, 0.22), transparent 55%),
@@ -100,7 +99,6 @@
       padding-bottom: env(safe-area-inset-bottom);
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 4px; height: 4px; }
     ::-webkit-scrollbar-track { background: #0D0D0D; }
     ::-webkit-scrollbar-thumb { background: #333; border-radius: 999px; }
@@ -175,11 +173,10 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 2. ONBOARDING SCREEN (ลงทะเบียนครั้งแรก 1-Click + เบอร์โทร + วันเกิด)  -->
+  <!-- 2. ONBOARDING SCREEN                                                  -->
   <!-- ===================================================================== -->
   <div id="onboardingScreen" class="hidden min-h-screen px-5 py-8 flex flex-col justify-center max-w-md mx-auto">
     <div class="text-center mb-6">
-      <!-- โลโก้ BURN เบิร์น วงกลมขอบทอง -->
       <div class="w-24 h-24 rounded-full burn-logo-glow mx-auto mb-3.5 flex items-center justify-center overflow-hidden">
         <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="BURN : เบิร์น Logo">
           <defs>
@@ -244,7 +241,7 @@
       <span class="text-2xl">🎁</span>
       <div>
         <p class="text-xs font-semibold text-burn-gold">คุณได้รับคำเชิญจากเพื่อน!</p>
-        <p class="text-[11px] text-burn-light/90">สมัครตอนนี้และมาใช้บริการสะสมแต้มครั้งแรก รับโบนัสฟรี +5 แต้มทันที</p>
+        <p id="referralBannerSub" class="text-[11px] text-burn-light/90">สมัครตอนนี้และมาใช้บริการสะสมแต้มครั้งแรก รับโบนัสฟรี +5 แต้มทันที</p>
       </div>
     </div>
 
@@ -285,7 +282,6 @@
     <!-- Top Header -->
     <header class="px-5 pt-4 pb-3 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <!-- โลโก้ BURN เบิร์น ขนาดกะทัดรัดบนแถบหัวเว็บ -->
         <div class="w-11 h-11 rounded-full shrink-0 overflow-hidden burn-logo-glow">
           <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <circle cx="100" cy="100" r="95" fill="#090909" stroke="#E5B67E" stroke-width="4" />
@@ -322,7 +318,7 @@
             <div>
               <h2 id="cardName" class="text-base font-bold text-white leading-snug">-</h2>
               <span id="cardTierBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-burn-gold/15 text-burn-gold border border-burn-gold/30">
-                👑 BURN Silver (x1.0)
+                🥈 BURN Silver (x1.0)
               </span>
             </div>
           </div>
@@ -377,36 +373,23 @@
         <button onclick="switchTab('games')" class="bg-burn-card hover:bg-burn-elevated border border-white/10 rounded-2xl p-3.5 flex flex-col items-center text-center transition active:scale-95">
           <span class="text-2xl mb-1">🎡</span>
           <span class="text-xs font-semibold text-white">วงล้อลุ้นโชค</span>
-          <span class="text-[10px] text-burn-orange mt-0.5">ใช้ 5 แต้ม/ครั้ง</span>
+          <span id="quickWheelSub" class="text-[10px] text-burn-orange mt-0.5">ใช้ 5 แต้ม/ครั้ง</span>
         </button>
 
         <button onclick="shareReferral()" class="bg-burn-card hover:bg-burn-elevated border border-white/10 rounded-2xl p-3.5 flex flex-col items-center text-center transition active:scale-95">
           <span class="text-2xl mb-1">🤝</span>
           <span class="text-xs font-semibold text-white">ชวนเพื่อน</span>
-          <span class="text-[10px] text-burn-gold mt-0.5">รับฟรี +5 แต้ม</span>
+          <span id="quickReferralSub" class="text-[10px] text-burn-gold mt-0.5">รับฟรี +5 แต้ม</span>
         </button>
       </div>
 
-      <!-- Member Tier Benefits Info Card -->
+      <!-- Dynamic Member Tier Benefits Info Card -->
       <div class="bg-burn-card border border-white/10 rounded-2xl p-4">
         <div class="flex items-center justify-between mb-3">
           <h3 class="text-sm font-semibold text-white">สิทธิประโยชน์ระดับสมาชิก</h3>
-          <span class="text-[11px] text-burn-muted">100 บาท = 1 แต้ม</span>
+          <span id="tierBaseRateBadge" class="text-[11px] text-burn-muted">100 บาท = 1 แต้ม</span>
         </div>
-        <div class="space-y-2 text-xs">
-          <div class="flex items-center justify-between p-2.5 rounded-xl bg-burn-elevated/60">
-            <span class="text-neutral-300">🥈 BURN Silver (0 - 49 แต้ม)</span>
-            <span class="font-semibold text-white">ตัวคูณ x1.0</span>
-          </div>
-          <div class="flex items-center justify-between p-2.5 rounded-xl bg-burn-elevated/60">
-            <span class="text-burn-gold">🥇 BURN Gold (50 - 149 แต้ม)</span>
-            <span class="font-semibold text-burn-gold">ตัวคูณ x1.2</span>
-          </div>
-          <div class="flex items-center justify-between p-2.5 rounded-xl bg-gradient-to-r from-burn-orange/20 to-burn-red/20 border border-burn-orange/30">
-            <span class="text-burn-orange font-semibold">👑 BURN Black VIP (150+ แต้ม)</span>
-            <span class="font-bold text-burn-gold">ตัวคูณ x1.5</span>
-          </div>
-        </div>
+        <div id="dynamicTierBenefitsList" class="space-y-2 text-xs"></div>
       </div>
     </section>
 
@@ -421,7 +404,6 @@
         </div>
       </div>
 
-      <!-- Sub-tabs Switcher -->
       <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-burn-card border border-white/10">
         <button id="subTabCatalogBtn" onclick="switchRewardSubTab('catalog')" class="py-2 rounded-lg text-xs font-semibold burn-gradient-btn text-white">
           แคตตาล็อกของรางวัล
@@ -431,10 +413,7 @@
         </button>
       </div>
 
-      <!-- Rewards Catalog Grid -->
       <div id="rewardsCatalogList" class="grid grid-cols-1 gap-4"></div>
-
-      <!-- My Coupons List -->
       <div id="myCouponsList" class="hidden space-y-3"></div>
     </section>
 
@@ -448,7 +427,7 @@
       <div class="bg-burn-card border border-white/10 rounded-2xl p-4 flex items-center justify-between">
         <div>
           <span class="text-[11px] font-semibold text-burn-orange uppercase">Daily Check-in</span>
-          <h3 class="text-base font-bold text-white mt-0.5">เช็คอินรายวันรับ +1 แต้ม</h3>
+          <h3 id="gameCheckInTitle" class="text-base font-bold text-white mt-0.5">เช็คอินรายวันรับ +1 แต้ม</h3>
           <p class="text-xs text-burn-muted mt-0.5">กดรับได้ทุกวัน วันละ 1 ครั้ง</p>
         </div>
         <button id="gameCheckInBtn" onclick="handleDailyCheckIn()" class="px-4 py-2.5 rounded-xl burn-gradient-btn text-xs font-semibold text-white shadow">
@@ -462,17 +441,13 @@
           BURN LUCKY WHEEL
         </span>
         <h3 class="text-lg font-bold text-white">วงล้อเปลวไฟลุ้นโชค</h3>
-        <p class="text-xs text-burn-muted mb-5">ใช้ <strong class="text-burn-gold">5 แต้ม</strong> ต่อการหมุน 1 ครั้ง ลุ้นรับแต้มเพิ่มสูงสุด +15 แต้ม หรือคูปองอาหารฟรี!</p>
+        <p id="wheelCostDescription" class="text-xs text-burn-muted mb-5">ใช้ <strong class="text-burn-gold">5 แต้ม</strong> ต่อการหมุน 1 ครั้ง ลุ้นรับแต้มเพิ่มหรือคูปองอาหารฟรี!</p>
 
-        <!-- Wheel Container -->
         <div class="relative w-64 h-64 mx-auto mb-5">
-          <!-- Pointer Top -->
           <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-t-[22px] border-t-burn-gold drop-shadow-lg"></div>
-          <!-- Canvas Wheel -->
           <div id="wheelSpinnerWrapper" class="w-full h-full rounded-full border-4 border-burn-gold glow-pulse overflow-hidden transition-transform duration-[4500ms] ease-[cubic-bezier(0.15,0.85,0.2,1)]">
             <canvas id="luckyWheelCanvas" width="256" height="256" class="w-full h-full"></canvas>
           </div>
-          <!-- Center Hub -->
           <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-burn-bg border-2 border-[#F2C288] flex items-center justify-center shadow-xl z-10">
             <span class="text-[11px] font-extrabold italic text-white">BURN</span>
           </div>
@@ -488,14 +463,14 @@
         <div class="flex items-start justify-between">
           <div>
             <span class="text-xs font-semibold text-burn-gold">ชวนเพื่อนมาเบิร์นด้วยกัน 🤝</span>
-            <h3 class="text-base font-bold text-white mt-1">รับฟรี +5 แต้ม ทั้งคุณและเพื่อน!</h3>
+            <h3 id="referralCardTitle" class="text-base font-bold text-white mt-1">รับฟรี +5 แต้ม ทั้งคุณและเพื่อน!</h3>
           </div>
           <div class="text-right bg-black/40 px-3 py-1.5 rounded-xl border border-white/10">
             <p class="text-[10px] text-burn-muted">ชวนสำเร็จแล้ว</p>
             <p class="text-base font-bold text-burn-orange"><span id="referralSuccessCount">0</span> คน</p>
           </div>
         </div>
-        <p class="text-xs text-burn-muted leading-relaxed">
+        <p id="referralCardDesc" class="text-xs text-burn-muted leading-relaxed">
           เพียงส่งลิงก์ชวนเพื่อนผ่านแชท LINE เมื่อเพื่อนสมัครสมาชิกผ่านลิงก์ของคุณและมาใช้บริการสะสมแต้มที่ร้านครั้งแรกสำเร็จ ระบบจะโอน <strong class="text-white">+5 แต้ม</strong> ให้ทั้งคุณและเพื่อนทันที
         </p>
         <div class="grid grid-cols-2 gap-2.5">
@@ -564,7 +539,6 @@
   <!-- ===================================================================== -->
   <!-- MODALS (QR ZOOM, COUPON DETAIL, CONFIRMATION & GENERAL ALERT)         -->
   <!-- ===================================================================== -->
-  <!-- QR Zoom Modal -->
   <div id="qrZoomModal" onclick="closeModal('qrZoomModal')" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-6">
     <div onclick="event.stopPropagation()" class="bg-burn-card border border-burn-orange/40 rounded-3xl p-6 max-w-xs w-full text-center space-y-4">
       <h3 class="text-base font-bold text-white">สแกนเพื่อสะสมแต้ม</h3>
@@ -579,7 +553,6 @@
     </div>
   </div>
 
-  <!-- Coupon Detail Modal -->
   <div id="couponModal" onclick="closeModal('couponModal')" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-6">
     <div onclick="event.stopPropagation()" class="bg-burn-card border border-burn-gold/40 rounded-3xl p-6 max-w-xs w-full text-center space-y-4">
       <span class="inline-block px-3 py-0.5 rounded-full text-[11px] font-semibold bg-burn-orange/20 text-burn-orange">
@@ -601,7 +574,6 @@
     </div>
   </div>
 
-  <!-- Custom Confirm Modal (แทน confirm() มาตรฐาน) -->
   <div id="confirmModal" onclick="closeModal('confirmModal')" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-6">
     <div onclick="event.stopPropagation()" class="bg-burn-card border border-burn-orange/40 rounded-3xl p-6 max-w-xs w-full text-center space-y-4">
       <div class="text-4xl">🎁</div>
@@ -614,7 +586,6 @@
     </div>
   </div>
 
-  <!-- Result / Alert Modal -->
   <div id="alertModal" onclick="closeModal('alertModal')" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-6">
     <div onclick="event.stopPropagation()" class="bg-burn-card border border-white/15 rounded-3xl p-6 max-w-xs w-full text-center space-y-4">
       <div id="alertIcon" class="text-4xl">🔥</div>
@@ -641,6 +612,14 @@
       profile: null,
       referralId: '',
       member: null,
+      tiers: [],
+      pointConfig: {
+        bahtPerPoint: 100,
+        checkinPoints: 1,
+        wheelSpinCost: 5,
+        referralBonusPoints: 5,
+        pointsExpiryDays: 365
+      },
       rewards: [],
       coupons: [],
       transactions: [],
@@ -652,7 +631,6 @@
       isSpinning: false
     };
 
-    // สร้าง Favicon โลโก้ BURN : เบิร์น แบบไดนามิก
     function setupBrandFavicon() {
       try {
         const canvas = document.createElement('canvas');
@@ -704,7 +682,6 @@
       } catch (e) {}
     }
 
-    // เรียก API ไปยัง Google Apps Script
     async function callGasApi(payload) {
       const response = await fetch(CONFIG.GAS_URL, {
         method: 'POST',
@@ -714,7 +691,6 @@
       return await response.json();
     }
 
-    // เริ่มต้นการทำงานของ LINE LIFF
     async function initApp() {
       setupBrandFavicon();
       try {
@@ -752,6 +728,13 @@
 
       document.getElementById('loadingScreen').classList.add('hidden');
 
+      if (res.pointConfig) {
+        state.pointConfig = res.pointConfig;
+      }
+      if (Array.isArray(res.tiers)) {
+        state.tiers = res.tiers;
+      }
+
       if (res.status === 'unregistered') {
         showOnboarding();
         return;
@@ -784,11 +767,12 @@
         document.getElementById('regAvatar').src = state.profile.pictureUrl;
       }
       if (state.referralId && state.referralId !== state.profile.userId) {
+        const refPts = state.pointConfig.referralBonusPoints || 5;
+        document.getElementById('referralBannerSub').innerText = `สมัครตอนนี้และมาใช้บริการสะสมแต้มครั้งแรก รับโบนัสฟรี +${refPts} แต้มทันที`;
         document.getElementById('referralBanner').classList.remove('hidden');
       }
     }
 
-    // ฟอร์มลงทะเบียนครั้งแรก
     document.getElementById('registerForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const phone = document.getElementById('regPhone').value.trim();
@@ -825,9 +809,10 @@
       }
     });
 
-    // อัปเดตการแสดงผล UI ทั้งหมด
     function renderAllUI() {
       const m = state.member;
+      const cfg = state.pointConfig;
+
       document.getElementById('cardName').innerText = m.displayName;
       document.getElementById('cardPhone').innerText = m.phone;
       document.getElementById('cardAvatar').src = m.pictureUrl || state.profile.pictureUrl || 'https://ui-avatars.com/api/?name=BURN&background=FF6B00&color=fff';
@@ -836,19 +821,35 @@
       document.getElementById('cardLifetime').innerText = m.lifetimePoints.toLocaleString();
       document.getElementById('referralSuccessCount').innerText = m.referralCount || 0;
 
+      // Dynamic point rules display
+      const checkinPts = cfg.checkinPoints || 1;
+      const wheelCost = cfg.wheelSpinCost !== undefined ? cfg.wheelSpinCost : 5;
+      const refBonus = cfg.referralBonusPoints !== undefined ? cfg.referralBonusPoints : 5;
+      const expiryDays = cfg.pointsExpiryDays || 365;
+      const bahtPerPt = cfg.bahtPerPoint || 100;
+
+      document.getElementById('tierBaseRateBadge').innerText = `${bahtPerPt} บาท = 1 แต้ม`;
+      document.getElementById('quickWheelSub').innerText = `ใช้ ${wheelCost} แต้ม/ครั้ง`;
+      document.getElementById('quickReferralSub').innerText = `รับฟรี +${refBonus} แต้ม`;
+      document.getElementById('gameCheckInTitle').innerText = `เช็คอินรายวันรับ +${checkinPts} แต้ม`;
+      document.getElementById('wheelCostDescription').innerHTML = `ใช้ <strong class="text-burn-gold">${wheelCost} แต้ม</strong> ต่อการหมุน 1 ครั้ง ลุ้นรับแต้มเพิ่มหรือคูปองอาหารฟรี!`;
+      document.getElementById('spinWheelBtn').innerText = `หมุนวงล้อเลย (-${wheelCost} แต้ม)`;
+      document.getElementById('referralCardTitle').innerText = `รับฟรี +${refBonus} แต้ม ทั้งคุณและเพื่อน!`;
+      document.getElementById('referralCardDesc').innerHTML = `เพียงส่งลิงก์ชวนเพื่อนผ่านแชท LINE เมื่อเพื่อนสมัครสมาชิกผ่านลิงก์ของคุณและมาใช้บริการสะสมแต้มที่ร้านครั้งแรกสำเร็จ ระบบจะโอน <strong class="text-white">+${refBonus} แต้ม</strong> ให้ทั้งคุณและเพื่อนทันที`;
+
       // Badge ระดับสมาชิก
       const tierBadge = document.getElementById('cardTierBadge');
-      tierBadge.innerText = `👑 ${m.tier} (x${Number(m.multiplier).toFixed(1)})`;
+      tierBadge.innerText = `${m.tierIcon || '👑'} ${m.tier} (x${Number(m.multiplier).toFixed(1)})`;
 
       // แถบความคืบหน้า Tier
       const progressBar = document.getElementById('cardProgressBar');
       const nextTierText = document.getElementById('cardNextTierText');
       if (!m.nextTier) {
         progressBar.style.width = '100%';
-        nextTierText.innerText = 'ระดับสูงสุด BURN Black VIP';
+        nextTierText.innerText = `ระดับสูงสุด ${m.tier}`;
       } else {
-        const range = m.nextTierPoints - m.minPoints;
-        const currentInTier = m.lifetimePoints - m.minPoints;
+        const range = Math.max(1, m.nextTierPoints - m.minPoints);
+        const currentInTier = Math.max(0, m.lifetimePoints - m.minPoints);
         const pct = Math.min(100, Math.max(8, Math.round((currentInTier / range) * 100)));
         progressBar.style.width = pct + '%';
         nextTierText.innerText = `อีก ${m.nextTierPoints - m.lifetimePoints} แต้ม → ${m.nextTier}`;
@@ -861,7 +862,7 @@
           <span>${state.nearestExpiry.points} แต้ม หมดอายุ ${state.nearestExpiry.date}</span>`;
       } else {
         expEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span>
-          <span>แต้มมีอายุ 365 วันนับจากวันที่ได้รับ</span>`;
+          <span>แต้มมีอายุ ${expiryDays} วันนับจากวันที่ได้รับ</span>`;
       }
 
       // ปุ่มเช็คอินรายวัน
@@ -873,12 +874,15 @@
         gBtn.innerText = 'รับสิทธิ์แล้ววันนี้ ✓';
         gBtn.classList.add('opacity-50');
       } else {
-        document.getElementById('quickCheckInSub').innerText = '+1 แต้มฟรี';
+        document.getElementById('quickCheckInSub').innerText = `+${checkinPts} แต้มฟรี`;
         document.getElementById('quickCheckInSub').classList.add('text-burn-gold');
         document.getElementById('quickCheckInSub').classList.remove('text-emerald-400');
         gBtn.innerText = 'เช็คอินเลย';
         gBtn.classList.remove('opacity-50');
       }
+
+      // แสดงสิทธิประโยชน์ระดับสมาชิกแบบไดนามิก
+      renderDynamicTierBenefits();
 
       // สร้าง QR Code ประจำตัวลูกค้า
       renderQrCode('memberQrCode', m.userId, 76);
@@ -888,6 +892,34 @@
       renderCoupons();
       drawLuckyWheel();
       renderHistory();
+    }
+
+    function renderDynamicTierBenefits() {
+      const container = document.getElementById('dynamicTierBenefitsList');
+      if (!container) return;
+
+      const tiers = state.tiers.length > 0 ? state.tiers : [
+        { name: 'BURN Silver', minPoints: 0, multiplier: 1.0, icon: '🥈', color: '#A3A3A3' },
+        { name: 'BURN Gold', minPoints: 50, multiplier: 1.2, icon: '🥇', color: '#FBBF24' },
+        { name: 'BURN Black VIP', minPoints: 150, multiplier: 1.5, icon: '👑', color: '#FF6B00' }
+      ];
+
+      container.innerHTML = tiers.map((t, idx) => {
+        const nextT = tiers[idx + 1];
+        const rangeStr = nextT
+          ? `${t.minPoints.toLocaleString()} - ${(nextT.minPoints - 1).toLocaleString()} แต้ม`
+          : `${t.minPoints.toLocaleString()}+ แต้ม`;
+        const isCurrent = state.member && state.member.tier === t.name;
+
+        return `
+          <div class="flex items-center justify-between p-2.5 rounded-xl ${isCurrent ? 'bg-gradient-to-r from-burn-orange/20 to-burn-red/20 border border-burn-orange/40' : 'bg-burn-elevated/60'}">
+            <span class="font-medium" style="color:${t.color || '#F8F9FA'}">
+              ${t.icon || '🏅'} ${t.name} (${rangeStr})
+            </span>
+            <span class="font-bold text-burn-gold">ตัวคูณ x${Number(t.multiplier).toFixed(1)}</span>
+          </div>
+        `;
+      }).join('');
     }
 
     function renderQrCode(elementId, text, size) {
@@ -909,7 +941,6 @@
       document.getElementById('qrZoomModal').classList.remove('hidden');
     }
 
-    // เช็คอินรายวัน
     async function handleDailyCheckIn() {
       if (state.checkedInToday) {
         showAlert('📅', 'เช็คอินเรียบร้อยแล้ว', 'วันนี้คุณกดรับแต้มเช็คอินรายวันไปแล้ว กลับมาเช็คอินใหม่พรุ่งนี้นะครับ!');
@@ -920,16 +951,16 @@
         userId: state.member.userId
       });
       if (res.status === 'ok') {
+        const pts = res.pointsEarned || state.pointConfig.checkinPoints || 1;
         showAlert('🔥', 'เช็คอินสำเร็จ!', res.isTierUp
-          ? `ได้รับ +1 แต้ม และเลื่อนระดับเป็น ${res.newTier}!`
-          : 'ยินดีด้วย! คุณได้รับ +1 แต้มเข้าบัญชี BURN Club เรียบร้อยแล้ว');
+          ? `ได้รับ +${pts} แต้ม และเลื่อนระดับเป็น ${res.newTier}!`
+          : `ยินดีด้วย! คุณได้รับ +${pts} แต้มเข้าบัญชี BURN Club เรียบร้อยแล้ว`);
         await loadDashboardData(getCurrentTab());
       } else {
         showAlert('⚠️', 'แจ้งเตือน', res.message);
       }
     }
 
-    // แสดงรายการของรางวัล
     function renderRewards() {
       const container = document.getElementById('rewardsCatalogList');
       if (state.rewards.length === 0) {
@@ -999,7 +1030,6 @@
       );
     }
 
-    // แสดงคูปองของฉัน
     function renderCoupons() {
       const activeCoupons = state.coupons.filter(c => c.status === 'พร้อมใช้งาน');
       document.getElementById('activeCouponCount').innerText = activeCoupons.length;
@@ -1045,7 +1075,6 @@
       document.getElementById('couponModal').classList.remove('hidden');
     }
 
-    // วาดวงล้อ BURN Lucky Wheel บน HTML5 Canvas
     function drawLuckyWheel() {
       const canvas = document.getElementById('luckyWheelCanvas');
       if (!canvas) return;
@@ -1091,11 +1120,11 @@
       }
     }
 
-    // หมุนวงล้อลุ้นโชค
     async function handleSpinWheel() {
       if (state.isSpinning) return;
-      if (state.member.points < 5) {
-        showAlert('⚠️', 'แต้มไม่เพียงพอ', 'ต้องใช้ 5 แต้มในการหมุนวงล้อ สะสมแต้มเพิ่มจากการทานอาหารหรือเช็คอินรายวันได้เลยครับ');
+      const wheelCost = state.pointConfig.wheelSpinCost !== undefined ? state.pointConfig.wheelSpinCost : 5;
+      if (state.member.points < wheelCost) {
+        showAlert('⚠️', 'แต้มไม่เพียงพอ', `ต้องใช้ ${wheelCost} แต้มในการหมุนวงล้อ สะสมแต้มเพิ่มจากการทานอาหารหรือเช็คอินรายวันได้เลยครับ`);
         return;
       }
 
@@ -1114,7 +1143,7 @@
           showAlert('⚠️', 'ไม่สามารถหมุนวงล้อได้', res.message);
           state.isSpinning = false;
           btn.disabled = false;
-          btn.innerText = 'หมุนวงล้อเลย (-5 แต้ม)';
+          btn.innerText = `หมุนวงล้อเลย (-${wheelCost} แต้ม)`;
           return;
         }
 
@@ -1131,7 +1160,7 @@
         setTimeout(async () => {
           state.isSpinning = false;
           btn.disabled = false;
-          btn.innerText = 'หมุนวงล้อเลย (-5 แต้ม)';
+          btn.innerText = `หมุนวงล้อเลย (-${wheelCost} แต้ม)`;
 
           const prize = res.prize;
           if (prize.type === 'POINTS') {
@@ -1147,22 +1176,22 @@
       } catch (e) {
         state.isSpinning = false;
         btn.disabled = false;
-        btn.innerText = 'หมุนวงล้อเลย (-5 แต้ม)';
+        btn.innerText = `หมุนวงล้อเลย (-${wheelCost} แต้ม)`;
       }
     }
 
-    // แชร์ลิงก์ชวนเพื่อนเข้าแชท LINE ผ่าน shareTargetPicker
     async function shareReferral() {
       const baseUrl = state.liffUrl || `https://liff.line.me/${CONFIG.LIFF_ID}`;
       const sep = baseUrl.includes('?') ? '&' : '?';
       const inviteUrl = `${baseUrl}${sep}ref=${encodeURIComponent(state.member.userId)}`;
+      const refBonus = state.pointConfig.referralBonusPoints || 5;
 
       if (typeof liff !== 'undefined' && liff.isInClient() && liff.isApiAvailable('shareTargetPicker')) {
         try {
           await liff.shareTargetPicker([
             {
               type: 'flex',
-              altText: `${state.member.displayName} ชวนคุณสมัครสมาชิก BURN : เบิร์น รับฟรี +5 แต้ม!`,
+              altText: `${state.member.displayName} ชวนคุณสมัครสมาชิก BURN : เบิร์น รับฟรี +${refBonus} แต้ม!`,
               contents: {
                 type: 'bubble',
                 styles: {
@@ -1185,7 +1214,7 @@
                     { type: 'text', text: 'มากินของอร่อยด้วยกันที่ BURN : เบิร์น 🔥', color: '#F8F9FA', weight: 'bold', size: 'md', wrap: true },
                     {
                       type: 'text',
-                      text: `คุณ ${state.member.displayName} ชวนคุณสมัครสมาชิก BURN Club รับฟรี +5 แต้มทันทีเมื่อมาทานที่ร้านครั้งแรก!`,
+                      text: `คุณ ${state.member.displayName} ชวนคุณสมัครสมาชิก BURN Club รับฟรี +${refBonus} แต้มทันทีเมื่อมาทานที่ร้านครั้งแรก!`,
                       color: '#A3A3A3',
                       size: 'xs',
                       wrap: true
@@ -1219,6 +1248,7 @@
       const baseUrl = state.liffUrl || `https://liff.line.me/${CONFIG.LIFF_ID}`;
       const sep = baseUrl.includes('?') ? '&' : '?';
       const inviteUrl = `${baseUrl}${sep}ref=${encodeURIComponent(state.member.userId)}`;
+      const refBonus = state.pointConfig.referralBonusPoints || 5;
 
       const tempInput = document.createElement('input');
       tempInput.value = inviteUrl;
@@ -1227,10 +1257,9 @@
       document.execCommand('copy');
       document.body.removeChild(tempInput);
 
-      showAlert('📋', 'คัดลอกลิงก์ชวนเพื่อนแล้ว', 'ส่งลิงก์นี้ให้เพื่อนในแชท LINE ได้เลย เมื่อเพื่อนสมัครและมาใช้บริการครั้งแรก รับฟรี +5 แต้มทั้งคู่!');
+      showAlert('📋', 'คัดลอกลิงก์ชวนเพื่อนแล้ว', `ส่งลิงก์นี้ให้เพื่อนในแชท LINE ได้เลย เมื่อเพื่อนสมัครและมาใช้บริการครั้งแรก รับฟรี +${refBonus} แต้มทั้งคู่!`);
     }
 
-    // แสดงประวัติการใช้งาน
     function renderHistory() {
       const filter = document.getElementById('historyFilter').value;
       const container = document.getElementById('historyList');
@@ -1266,7 +1295,6 @@
       }).join('');
     }
 
-    // Navigation & Modal Helpers
     let currentTab = 'card';
     function getCurrentTab() { return currentTab; }
 
