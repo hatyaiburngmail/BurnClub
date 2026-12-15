@@ -258,8 +258,10 @@
 
       <div>
         <label class="block text-xs font-medium text-burn-muted mb-1.5">เบอร์โทรศัพท์ <span class="text-burn-red">*</span></label>
-        <input type="tel" id="regPhone" required maxlength="10" placeholder="เช่น 0812345678"
-          class="w-full px-4 py-3 rounded-xl bg-burn-elevated border border-white/10 text-white placeholder-neutral-500 focus:outline-none focus:border-burn-orange text-sm" />
+        <input type="tel" id="regPhone" inputmode="numeric" pattern="[0-9]*" required maxlength="10"
+          oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)"
+          placeholder="เช่น 0812345678"
+          class="w-full px-4 py-3 rounded-xl bg-burn-elevated border border-white/10 text-white placeholder-neutral-500 focus:outline-none focus:border-burn-orange text-sm tracking-wider" />
       </div>
 
       <div>
@@ -591,7 +593,7 @@
       <div class="text-4xl">🤝</div>
       <h3 class="text-base font-bold text-white">ลิงก์ชวนเพื่อน BURN Club</h3>
       <p id="modalReferralDesc" class="text-xs text-burn-muted leading-relaxed">
-        ส่งลิงก์นี้ให้เพื่อนกดสมัครสมาชิก เมื่อเพื่อนมาทานอาหารสะสมแต้มครั้งแรก รับฟรี +5 แต้มทั้งคู่!
+        ส่งลิงก์นี้ให้เพื่อนกดสมัครสมาชิก เมื่อเพื่อนมาทานอาหารสะสมแต้มครั้งแรก รับฟรี +5 แต้ม!
       </p>
       <div class="bg-burn-bg border border-white/15 rounded-xl p-3">
         <input id="modalReferralUrlInput" type="text" readonly onclick="this.select()"
@@ -674,11 +676,7 @@
     };
 
     /**
-     * ดึงรหัสผู้แนะนำ (Referral ID) จากทุกแหล่งที่เป็นไปได้ของ LINE LIFF:
-     * 1. ?ref=... หรือ ?referralId=... โดยตรง
-     * 2. ?liff.state=%3Fref%3D... หรือ ?liff.state=%2F%3Fref%3D... (LINE มักห่อพารามิเตอร์ไว้ใน liff.state)
-     * 3. URL Hash (#ref=...)
-     * 4. sessionStorage / localStorage (กรณีผ่านการ Redirect ของ liff.login())
+     * ดึงรหัสผู้แนะนำ (Referral ID) จากทุกแหล่งที่เป็นไปได้ของ LINE LIFF
      */
     function extractAndPersistReferralId() {
       let foundRef = '';
@@ -686,10 +684,8 @@
       try {
         const searchParams = new URLSearchParams(window.location.search);
 
-        // 1. ตรวจสอบพารามิเตอร์ตรง
         foundRef = searchParams.get('ref') || searchParams.get('referralId') || '';
 
-        // 2. ตรวจสอบภายใน liff.state (รองรับทั้งแบบเข้ารหัส 1 ชั้นและ 2 ชั้น)
         if (!foundRef && searchParams.has('liff.state')) {
           let rawState = searchParams.get('liff.state') || '';
           for (let attempt = 0; attempt < 2; attempt++) {
@@ -708,7 +704,6 @@
           foundRef = nestedParams.get('ref') || nestedParams.get('referralId') || '';
         }
 
-        // 3. ตรวจสอบจาก Hash (#ref=...)
         if (!foundRef && window.location.hash && window.location.hash.includes('ref=')) {
           const hashQuery = window.location.hash.replace(/^#\/?\??/, '');
           const hashParams = new URLSearchParams(hashQuery);
@@ -717,7 +712,6 @@
 
         foundRef = String(foundRef || '').trim();
 
-        // บันทึกลง Storage ชั่วคราวเผื่อมีการ Redirect ระหว่าง liff.login()
         if (foundRef) {
           sessionStorage.setItem(REFERRAL_STORAGE_KEY, foundRef);
           localStorage.setItem(REFERRAL_STORAGE_KEY, foundRef);
@@ -725,7 +719,6 @@
           return foundRef;
         }
 
-        // 4. ดึงจาก Storage หากเคยบันทึกไว้ภายใน 24 ชั่วโมง
         const sessionRef = sessionStorage.getItem(REFERRAL_STORAGE_KEY);
         if (sessionRef) return sessionRef.trim();
 
@@ -751,9 +744,6 @@
       } catch (e) {}
     }
 
-    /**
-     * คืนค่า LIFF URL ที่ถูกต้องเสมอ (ป้องกันค่า Placeholder YOUR_LIFF_ID จากชีต)
-     */
     function getCanonicalLiffUrl() {
       const fallbackUrl = `https://liff.line.me/${CONFIG.LIFF_ID}`;
       if (!state.liffUrl || state.liffUrl.includes('YOUR_LIFF_ID') || !state.liffUrl.startsWith('https://liff.line.me/')) {
@@ -762,9 +752,6 @@
       return state.liffUrl.replace(/\/+$/, '');
     }
 
-    /**
-     * สร้างลิงก์ชวนเพื่อนฉบับสมบูรณ์
-     */
     function buildInviteUrl() {
       const baseUrl = getCanonicalLiffUrl();
       const userId = (state.member && state.member.userId) || (state.profile && state.profile.userId) || '';
@@ -836,7 +823,6 @@
     async function initApp() {
       setupBrandFavicon();
       try {
-        // ดึงและเก็บ Referral ID ทันทีก่อน liff.init() เผื่อมีการ Redirect OAuth
         state.referralId = extractAndPersistReferralId();
 
         const urlParams = new URLSearchParams(window.location.search);
@@ -845,14 +831,13 @@
         if (CONFIG.LIFF_ID && CONFIG.LIFF_ID !== 'YOUR_LIFF_ID') {
           await liff.init({ liffId: CONFIG.LIFF_ID });
 
-          // ตรวจสอบ Referral ID อีกครั้งหลัง liff.init() เผื่อ LIFF SDK ถอดรหัส liff.state ให้แล้ว
           const postInitRef = extractAndPersistReferralId();
           if (postInitRef) {
             state.referralId = postInitRef;
           }
 
           if (!liff.isLoggedIn()) {
-            liff.login({ redirectUri: window.location.href });
+            liff.login();
             return;
           }
           state.profile = await liff.getProfile();
@@ -864,7 +849,6 @@
           };
         }
 
-        // ป้องกันการชวนตัวเอง
         if (state.referralId && state.referralId === state.profile.userId) {
           state.referralId = '';
           clearStoredReferralId();
@@ -948,7 +932,6 @@
           bannerSub.innerText = `สมัครตอนนี้และมาใช้บริการสะสมแต้มครั้งแรก รับโบนัสฟรี +${refPts} แต้มทันทีทั้งคุณและเพื่อน`;
           document.getElementById('referralBanner').classList.remove('hidden');
         } else if (state.referrerInfo && state.referrerInfo.valid === false) {
-          // รหัสผู้แนะนำไม่พบในฐานข้อมูล ไม่แสดงแบนเนอร์โบนัสชวนเพื่อน
           state.referralId = '';
           clearStoredReferralId();
         } else {
@@ -961,10 +944,10 @@
 
     document.getElementById('registerForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const phone = document.getElementById('regPhone').value.trim();
+      const phone = document.getElementById('regPhone').value.trim().replace(/[^0-9]/g, '');
       const birthday = document.getElementById('regBirthday').value;
       if (!/^0[0-9]{8,9}$/.test(phone)) {
-        showAlert('📱', 'เบอร์โทรศัพท์ไม่ถูกต้อง', 'กรุณากรอกเบอร์โทรศัพท์มือถือ 9-10 หลักให้ถูกต้อง');
+        showAlert('📱', 'เบอร์โทรศัพท์ไม่ถูกต้อง', 'กรุณากรอกเบอร์โทรศัพท์มือถือ 9-10 หลักให้ถูกต้อง (ขึ้นต้นด้วย 0)');
         return;
       }
 
@@ -979,7 +962,7 @@
           userId: state.profile.userId,
           displayName: state.profile.displayName,
           pictureUrl: state.profile.pictureUrl || '',
-          phone: phone,
+          phone: String(phone),
           birthday: birthday,
           referralId: currentRefId
         });
@@ -1017,19 +1000,17 @@
       const cfg = state.pointConfig;
 
       document.getElementById('cardName').innerText = m.displayName;
-      document.getElementById('cardPhone').innerText = m.phone;
+      document.getElementById('cardPhone').innerText = m.phone ? String(m.phone) : '-';
       document.getElementById('cardAvatar').src = m.pictureUrl || state.profile.pictureUrl || 'https://ui-avatars.com/api/?name=BURN&background=FF6B00&color=fff';
       document.getElementById('cardPoints').innerText = m.points.toLocaleString();
       document.getElementById('rewardsUserPoints').innerText = m.points.toLocaleString();
       document.getElementById('cardLifetime').innerText = m.lifetimePoints.toLocaleString();
       document.getElementById('referralSuccessCount').innerText = m.referralCount || 0;
 
-      // อัปเดตช่องแสดงลิงก์ชวนเพื่อน
       const inviteUrl = buildInviteUrl();
       const linkInput = document.getElementById('referralLinkDisplayInput');
       if (linkInput) linkInput.value = inviteUrl;
 
-      // Dynamic point rules display
       const checkinPts = cfg.checkinPoints || 1;
       const wheelCost = cfg.wheelSpinCost !== undefined ? cfg.wheelSpinCost : 5;
       const refBonus = cfg.referralBonusPoints !== undefined ? cfg.referralBonusPoints : 5;
@@ -1045,11 +1026,9 @@
       document.getElementById('referralCardTitle').innerText = `รับฟรี +${refBonus} แต้ม ทั้งคุณและเพื่อน!`;
       document.getElementById('referralCardDesc').innerHTML = `เพียงส่งลิงก์ชวนเพื่อนผ่านแชท LINE เมื่อเพื่อนสมัครสมาชิกผ่านลิงก์ของคุณและมาใช้บริการสะสมแต้มที่ร้านครั้งแรกสำเร็จ ระบบจะโอน <strong class="text-white">+${refBonus} แต้ม</strong> ให้ทั้งคุณและเพื่อนทันที`;
 
-      // Badge ระดับสมาชิก
       const tierBadge = document.getElementById('cardTierBadge');
       tierBadge.innerText = `${m.tierIcon || '👑'} ${m.tier} (x${Number(m.multiplier).toFixed(1)})`;
 
-      // แถบความคืบหน้า Tier
       const progressBar = document.getElementById('cardProgressBar');
       const nextTierText = document.getElementById('cardNextTierText');
       if (!m.nextTier) {
@@ -1063,7 +1042,6 @@
         nextTierText.innerText = `อีก ${m.nextTierPoints - m.lifetimePoints} แต้ม → ${m.nextTier}`;
       }
 
-      // วันหมดอายุแต้ม
       const expEl = document.getElementById('cardExpiryText');
       if (state.nearestExpiry) {
         expEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-burn-orange inline-block"></span>
@@ -1073,7 +1051,6 @@
           <span>แต้มมีอายุ ${expiryDays} วันนับจากวันที่ได้รับ</span>`;
       }
 
-      // ปุ่มเช็คอินรายวัน
       const gBtn = document.getElementById('gameCheckInBtn');
       if (state.checkedInToday) {
         document.getElementById('quickCheckInSub').innerText = 'เช็คอินแล้ววันนี้ ✓';
@@ -1462,7 +1439,6 @@
         }
       }
 
-      // Fallback เมื่อไม่ได้เปิดในแอป LINE หรือยังไม่ได้เปิดสิทธิ์ shareTargetPicker
       openReferralShareModal();
     }
 
