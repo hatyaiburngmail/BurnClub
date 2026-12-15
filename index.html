@@ -2,13 +2,15 @@
 <html lang="th" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>BURN Club — ระบบสมาชิก BURN : เบิร์น</title>
+  <meta name="theme-color" content="#0D0D0D" />
+  <link id="dynamicFavicon" rel="icon" type="image/png" />
 
   <!-- Google Fonts: Prompt -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -28,6 +30,7 @@
               red: '#D9232E',
               crimson: '#E63946',
               gold: '#FBBF24',
+              champagne: '#F2C288',
               light: '#F8F9FA',
               muted: '#A3A3A3'
             }
@@ -48,18 +51,20 @@
       background-color: #0D0D0D;
       color: #F8F9FA;
       font-family: 'Prompt', sans-serif;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(6rem + env(safe-area-inset-bottom));
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: none;
     }
 
-    /* บัตรสมาชิก Black Card พร้อมขอบไล่เฉดสีส้ม-แดงและแสงเรือง */
+    /* บัตรสมาชิก Black Card พร้อมขอบไล่เฉดสีส้ม-แดง-ทองแชมเปญและแสงเรือง */
     .burn-black-card {
       position: relative;
       background: radial-gradient(circle at top right, rgba(255, 107, 0, 0.22), transparent 55%),
                   radial-gradient(circle at bottom left, rgba(217, 35, 46, 0.22), transparent 55%),
                   linear-gradient(145deg, #1E1E1E 0%, #0F0F0F 60%, #171717 100%);
       border-radius: 1.5rem;
-      box-shadow: 0 12px 35px -8px rgba(255, 107, 0, 0.28), 0 0 1px 1px rgba(255, 107, 0, 0.35);
+      box-shadow: 0 12px 35px -8px rgba(255, 107, 0, 0.28), 0 0 1px 1px rgba(242, 194, 136, 0.35);
     }
 
     .burn-black-card::before {
@@ -68,7 +73,7 @@
       inset: 0;
       border-radius: 1.5rem;
       padding: 1.5px;
-      background: linear-gradient(135deg, #FF6B00, #D9232E, #FBBF24, #FF6B00);
+      background: linear-gradient(135deg, #F2C288, #FF6B00, #D9232E, #FBBF24, #F2C288);
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
@@ -83,11 +88,16 @@
       transform: scale(0.97);
     }
 
+    .burn-logo-glow {
+      box-shadow: 0 0 28px rgba(235, 179, 118, 0.25), 0 10px 25px rgba(0, 0, 0, 0.85);
+    }
+
     .glass-nav {
-      background: rgba(13, 13, 13, 0.9);
+      background: rgba(13, 13, 13, 0.92);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-top: 1px solid rgba(255, 107, 0, 0.18);
+      border-top: 1px solid rgba(242, 194, 136, 0.18);
+      padding-bottom: env(safe-area-inset-bottom);
     }
 
     /* Custom Scrollbar */
@@ -102,18 +112,65 @@
     .glow-pulse { animation: pulseGlow 2.8s infinite; }
   </style>
 </head>
-<body class="min-h-screen pb-24 selection:bg-burn-orange selection:text-white">
+<body class="min-h-screen selection:bg-burn-orange selection:text-white">
 
   <!-- ===================================================================== -->
   <!-- 1. LOADING OVERLAY                                                    -->
   <!-- ===================================================================== -->
-  <div id="loadingScreen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-burn-bg">
-    <div class="w-16 h-16 rounded-2xl burn-gradient-btn flex items-center justify-center shadow-lg mb-4 animate-bounce">
-      <svg class="w-9 h-9 text-white" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M13.5 2C13.5 2 14.2 5.4 11.8 7.8C9.4 10.2 7 11.4 7 15C7 18.3 9.7 21 13 21C16.9 21 20 17.9 20 14C20 9.6 16.5 5.4 13.5 2ZM12.8 18.5C11.1 18.5 9.8 17.2 9.8 15.5C9.8 14.1 10.9 13.1 12.1 12.1C13.2 11.2 13.8 9.8 13.8 9.8C15.2 11.3 16.2 13.2 16.2 15C16.2 16.9 14.7 18.5 12.8 18.5Z"/>
+  <div id="loadingScreen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-burn-bg px-6">
+    <div class="w-28 h-28 rounded-full burn-logo-glow mb-4 flex items-center justify-center overflow-hidden animate-pulse">
+      <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="BURN : เบิร์น Logo">
+        <defs>
+          <radialGradient id="burnLoadBg" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#1C1611" />
+            <stop offset="65%" stop-color="#0A0A0A" />
+            <stop offset="100%" stop-color="#040404" />
+          </radialGradient>
+          <linearGradient id="burnLoadGoldRing" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFF2D6" />
+            <stop offset="35%" stop-color="#F2C288" />
+            <stop offset="70%" stop-color="#C98A4E" />
+            <stop offset="100%" stop-color="#F7D3A2" />
+          </linearGradient>
+          <linearGradient id="burnLoadThaiGold" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FCE3BE" />
+            <stop offset="50%" stop-color="#E3AC70" />
+            <stop offset="100%" stop-color="#B87A40" />
+          </linearGradient>
+          <filter id="burnLoadGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="3.2" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        <circle cx="100" cy="100" r="95" fill="url(#burnLoadBg)" stroke="url(#burnLoadGoldRing)" stroke-width="3.2" />
+        <g opacity="0.85">
+          <ellipse cx="34" cy="134" rx="1.6" ry="3.6" transform="rotate(28 34 134)" fill="#FF7A1A" />
+          <ellipse cx="25" cy="152" rx="1.4" ry="3.2" transform="rotate(22 25 152)" fill="#FF9436" />
+          <ellipse cx="44" cy="166" rx="1.5" ry="3.5" transform="rotate(35 44 166)" fill="#E85D04" />
+          <ellipse cx="166" cy="128" rx="1.6" ry="3.4" transform="rotate(32 166 128)" fill="#FF8C24" />
+          <ellipse cx="176" cy="144" rx="1.4" ry="3.2" transform="rotate(26 176 144)" fill="#FF6B00" />
+          <ellipse cx="156" cy="158" rx="1.8" ry="3.8" transform="rotate(38 156 158)" fill="#FFA24C" />
+          <ellipse cx="148" cy="163" rx="1.4" ry="3.0" transform="rotate(30 148 163)" fill="#FF7A1A" />
+          <ellipse cx="136" cy="174" rx="1.5" ry="3.2" transform="rotate(34 136 174)" fill="#E85D04" />
+        </g>
+        <g filter="url(#burnLoadGlow)">
+          <path d="M 80 28 L 120 28 Q 131 28 125 38 L 100 67 L 74 96 Q 68 106 80 106 L 120 106 Q 132 106 126 96 L 100 67 L 75 38 Q 69 28 80 28 Z"
+                fill="none" stroke="url(#burnLoadGoldRing)" stroke-width="4.4" stroke-linejoin="round" />
+          <circle cx="88" cy="28" r="3.2" fill="#FFFDF8" opacity="0.9" />
+          <circle cx="100" cy="67" r="4" fill="#FFFDF8" opacity="0.95" />
+        </g>
+        <text x="100" y="131" text-anchor="middle" fill="#FFFFFF" font-family="'Prompt', sans-serif" font-weight="800" font-style="italic" font-size="25" letter-spacing="1.5">BURN</text>
+        <text x="100" y="156" text-anchor="middle" fill="url(#burnLoadThaiGold)" font-family="'Prompt', sans-serif" font-weight="700" font-size="25" letter-spacing="0.5">เบิร์น</text>
+        <line x1="45" y1="167" x2="59" y2="167" stroke="#D9A36C" stroke-width="1" />
+        <text x="100" y="169" text-anchor="middle" fill="#F3F4F6" font-family="'Prompt', sans-serif" font-weight="400" font-size="6.2" letter-spacing="0.7">KITCHEN &amp; STREET FOOD</text>
+        <line x1="141" y1="167" x2="155" y2="167" stroke="#D9A36C" stroke-width="1" />
+        <text x="100" y="179" text-anchor="middle" fill="#E5E7EB" font-family="'Prompt', sans-serif" font-weight="400" font-size="6.6" letter-spacing="0.4">ปิ้งย่าง | ส้มตำ | เครื่องดื่ม</text>
       </svg>
     </div>
-    <h1 class="text-xl font-bold tracking-wider text-white">BURN : <span class="text-burn-orange">เบิร์น</span></h1>
+    <h1 class="text-xl font-bold tracking-wider text-white">BURN : <span class="text-[#F2C288]">เบิร์น</span></h1>
     <p id="loadingText" class="text-xs text-burn-muted mt-1">กำลังเชื่อมต่อบัญชี BURN Club...</p>
   </div>
 
@@ -122,10 +179,64 @@
   <!-- ===================================================================== -->
   <div id="onboardingScreen" class="hidden min-h-screen px-5 py-8 flex flex-col justify-center max-w-md mx-auto">
     <div class="text-center mb-6">
-      <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-burn-orange/15 text-burn-orange border border-burn-orange/30 mb-3">
+      <!-- โลโก้ BURN เบิร์น วงกลมขอบทอง -->
+      <div class="w-24 h-24 rounded-full burn-logo-glow mx-auto mb-3.5 flex items-center justify-center overflow-hidden">
+        <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="BURN : เบิร์น Logo">
+          <defs>
+            <radialGradient id="burnRegBg" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#1C1611" />
+              <stop offset="65%" stop-color="#0A0A0A" />
+              <stop offset="100%" stop-color="#040404" />
+            </radialGradient>
+            <linearGradient id="burnRegGoldRing" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFF2D6" />
+              <stop offset="35%" stop-color="#F2C288" />
+              <stop offset="70%" stop-color="#C98A4E" />
+              <stop offset="100%" stop-color="#F7D3A2" />
+            </linearGradient>
+            <linearGradient id="burnRegThaiGold" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FCE3BE" />
+              <stop offset="50%" stop-color="#E3AC70" />
+              <stop offset="100%" stop-color="#B87A40" />
+            </linearGradient>
+            <filter id="burnRegGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="3.2" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <circle cx="100" cy="100" r="95" fill="url(#burnRegBg)" stroke="url(#burnRegGoldRing)" stroke-width="3.2" />
+          <g opacity="0.85">
+            <ellipse cx="34" cy="134" rx="1.6" ry="3.6" transform="rotate(28 34 134)" fill="#FF7A1A" />
+            <ellipse cx="25" cy="152" rx="1.4" ry="3.2" transform="rotate(22 25 152)" fill="#FF9436" />
+            <ellipse cx="44" cy="166" rx="1.5" ry="3.5" transform="rotate(35 44 166)" fill="#E85D04" />
+            <ellipse cx="166" cy="128" rx="1.6" ry="3.4" transform="rotate(32 166 128)" fill="#FF8C24" />
+            <ellipse cx="176" cy="144" rx="1.4" ry="3.2" transform="rotate(26 176 144)" fill="#FF6B00" />
+            <ellipse cx="156" cy="158" rx="1.8" ry="3.8" transform="rotate(38 156 158)" fill="#FFA24C" />
+            <ellipse cx="148" cy="163" rx="1.4" ry="3.0" transform="rotate(30 148 163)" fill="#FF7A1A" />
+            <ellipse cx="136" cy="174" rx="1.5" ry="3.2" transform="rotate(34 136 174)" fill="#E85D04" />
+          </g>
+          <g filter="url(#burnRegGlow)">
+            <path d="M 80 28 L 120 28 Q 131 28 125 38 L 100 67 L 74 96 Q 68 106 80 106 L 120 106 Q 132 106 126 96 L 100 67 L 75 38 Q 69 28 80 28 Z"
+                  fill="none" stroke="url(#burnRegGoldRing)" stroke-width="4.4" stroke-linejoin="round" />
+            <circle cx="88" cy="28" r="3.2" fill="#FFFDF8" opacity="0.9" />
+            <circle cx="100" cy="67" r="4" fill="#FFFDF8" opacity="0.95" />
+          </g>
+          <text x="100" y="131" text-anchor="middle" fill="#FFFFFF" font-family="'Prompt', sans-serif" font-weight="800" font-style="italic" font-size="25" letter-spacing="1.5">BURN</text>
+          <text x="100" y="156" text-anchor="middle" fill="url(#burnRegThaiGold)" font-family="'Prompt', sans-serif" font-weight="700" font-size="25" letter-spacing="0.5">เบิร์น</text>
+          <line x1="45" y1="167" x2="59" y2="167" stroke="#D9A36C" stroke-width="1" />
+          <text x="100" y="169" text-anchor="middle" fill="#F3F4F6" font-family="'Prompt', sans-serif" font-weight="400" font-size="6.2" letter-spacing="0.7">KITCHEN &amp; STREET FOOD</text>
+          <line x1="141" y1="167" x2="155" y2="167" stroke="#D9A36C" stroke-width="1" />
+          <text x="100" y="179" text-anchor="middle" fill="#E5E7EB" font-family="'Prompt', sans-serif" font-weight="400" font-size="6.6" letter-spacing="0.4">ปิ้งย่าง | ส้มตำ | เครื่องดื่ม</text>
+        </svg>
+      </div>
+
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-[#F2C288]/15 text-[#F2C288] border border-[#F2C288]/30 mb-2">
         BURN CLUB MEMBERSHIP
       </span>
-      <h1 class="text-2xl font-bold text-white">ยินดีต้อนรับสู่ร้าน <span class="text-burn-orange">BURN : เบิร์น</span></h1>
+      <h1 class="text-2xl font-bold text-white">ยินดีต้อนรับสู่ร้าน <span class="text-[#F2C288]">BURN : เบิร์น</span></h1>
       <p class="text-sm text-burn-muted mt-1">ลงทะเบียนครั้งเดียว สะสมแต้ม แลกของรางวัล และรับสิทธิ์วันเกิด</p>
     </div>
 
@@ -139,7 +250,9 @@
 
     <form id="registerForm" class="bg-burn-card border border-white/10 rounded-3xl p-6 shadow-2xl space-y-5">
       <div class="flex items-center gap-4 pb-4 border-b border-white/10">
-        <img id="regAvatar" src="https://ui-avatars.com/api/?name=BURN&background=FF6B00&color=fff" alt="Profile" class="w-14 h-14 rounded-full object-cover border-2 border-burn-orange" />
+        <img id="regAvatar" src="https://ui-avatars.com/api/?name=BURN&background=FF6B00&color=fff"
+             onerror="this.src='https://ui-avatars.com/api/?name=BURN&background=FF6B00&color=fff'"
+             alt="Profile" class="w-14 h-14 rounded-full object-cover border-2 border-[#F2C288]" />
         <div>
           <p class="text-xs text-burn-muted">บัญชี LINE ที่เชื่อมต่อ</p>
           <p id="regDisplayName" class="text-base font-semibold text-white">กำลังโหลดชื่อ...</p>
@@ -170,17 +283,24 @@
   <div id="mainApp" class="hidden max-w-md mx-auto">
 
     <!-- Top Header -->
-    <header class="px-5 pt-5 pb-3 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl burn-gradient-btn flex items-center justify-center shadow">
-          <span class="text-white font-bold text-base">B</span>
+    <header class="px-5 pt-4 pb-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- โลโก้ BURN เบิร์น ขนาดกะทัดรัดบนแถบหัวเว็บ -->
+        <div class="w-11 h-11 rounded-full shrink-0 overflow-hidden burn-logo-glow">
+          <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="100" cy="100" r="95" fill="#090909" stroke="#E5B67E" stroke-width="4" />
+            <path d="M 80 28 L 120 28 Q 131 28 125 38 L 100 67 L 74 96 Q 68 106 80 106 L 120 106 Q 132 106 126 96 L 100 67 L 75 38 Q 69 28 80 28 Z"
+                  fill="none" stroke="#F6C992" stroke-width="5.5" stroke-linejoin="round" />
+            <text x="100" y="134" text-anchor="middle" fill="#FFFFFF" font-family="'Prompt', sans-serif" font-weight="800" font-style="italic" font-size="27">BURN</text>
+            <text x="100" y="160" text-anchor="middle" fill="#E3AC70" font-family="'Prompt', sans-serif" font-weight="700" font-size="26">เบิร์น</text>
+          </svg>
         </div>
         <div>
-          <h1 class="text-base font-bold leading-tight text-white">BURN : <span class="text-burn-orange">เบิร์น</span></h1>
-          <p class="text-[11px] text-burn-muted">BURN Club Loyalty</p>
+          <h1 class="text-base font-bold leading-tight text-white">BURN : <span class="text-[#F2C288]">เบิร์น</span></h1>
+          <p class="text-[11px] text-burn-muted">BURN Club • ปิ้งย่าง | ส้มตำ | เครื่องดื่ม</p>
         </div>
       </div>
-      <button onclick="refreshDashboard()" class="p-2 rounded-xl bg-burn-card border border-white/10 text-burn-muted hover:text-white active:scale-95 transition" title="รีเฟรชข้อมูล">
+      <button onclick="refreshDashboard()" class="p-2.5 rounded-xl bg-burn-card border border-white/10 text-burn-muted hover:text-white active:scale-95 transition" title="รีเฟรชข้อมูล">
         <svg id="refreshIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
         </svg>
@@ -196,7 +316,9 @@
       <div class="burn-black-card p-5">
         <div class="flex items-center justify-between mb-4">
           <div class="flex items-center gap-3">
-            <img id="cardAvatar" src="" alt="Avatar" class="w-12 h-12 rounded-full object-cover border-2 border-burn-gold/70" />
+            <img id="cardAvatar" src=""
+                 onerror="this.src='https://ui-avatars.com/api/?name=BURN&background=FF6B00&color=fff'"
+                 alt="Avatar" class="w-12 h-12 rounded-full object-cover border-2 border-[#F2C288]/80" />
             <div>
               <h2 id="cardName" class="text-base font-bold text-white leading-snug">-</h2>
               <span id="cardTierBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-burn-gold/15 text-burn-gold border border-burn-gold/30">
@@ -205,13 +327,13 @@
             </div>
           </div>
           <div class="text-right">
-            <p class="text-[10px] uppercase tracking-widest text-burn-orange font-semibold">BURN CLUB</p>
+            <p class="text-[10px] uppercase tracking-widest text-[#F2C288] font-semibold">BURN CLUB</p>
             <p id="cardPhone" class="text-xs text-burn-muted mt-0.5">-</p>
           </div>
         </div>
 
         <!-- Points & QR Code Grid -->
-        <div class="grid grid-cols-12 gap-3 items-center bg-black/40 rounded-2xl p-3.5 border border-white/5">
+        <div class="grid grid-cols-12 gap-3 items-center bg-black/45 rounded-2xl p-3.5 border border-white/5">
           <div class="col-span-7">
             <p class="text-xs text-burn-muted">คะแนนสะสมคงเหลือ</p>
             <div class="flex items-baseline gap-1.5 mt-0.5">
@@ -293,7 +415,7 @@
     <!-- =================================================================== -->
     <section id="tab-rewards" class="hidden px-5 space-y-4">
       <div class="flex items-center justify-between">
-        <h2 class="text-lg font-bold text-white">ของรางวัล & คูปอง</h2>
+        <h2 class="text-lg font-bold text-white">ของรางวัล &amp; คูปอง</h2>
         <div class="px-3 py-1 rounded-full bg-burn-card border border-burn-gold/30 text-xs">
           แต้มของคุณ: <strong id="rewardsUserPoints" class="text-burn-gold">0</strong>
         </div>
@@ -351,8 +473,8 @@
             <canvas id="luckyWheelCanvas" width="256" height="256" class="w-full h-full"></canvas>
           </div>
           <!-- Center Hub -->
-          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-burn-bg border-2 border-burn-gold flex items-center justify-center shadow-xl z-10">
-            <span class="text-xs font-bold text-burn-orange">BURN</span>
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-burn-bg border-2 border-[#F2C288] flex items-center justify-center shadow-xl z-10">
+            <span class="text-[11px] font-extrabold italic text-white">BURN</span>
           </div>
         </div>
 
@@ -440,7 +562,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODALS (QR ZOOM, COUPON DETAIL, GENERAL ALERT)                        -->
+  <!-- MODALS (QR ZOOM, COUPON DETAIL, CONFIRMATION & GENERAL ALERT)         -->
   <!-- ===================================================================== -->
   <!-- QR Zoom Modal -->
   <div id="qrZoomModal" onclick="closeModal('qrZoomModal')" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-6">
@@ -479,6 +601,19 @@
     </div>
   </div>
 
+  <!-- Custom Confirm Modal (แทน confirm() มาตรฐาน) -->
+  <div id="confirmModal" onclick="closeModal('confirmModal')" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-6">
+    <div onclick="event.stopPropagation()" class="bg-burn-card border border-burn-orange/40 rounded-3xl p-6 max-w-xs w-full text-center space-y-4">
+      <div class="text-4xl">🎁</div>
+      <h3 id="confirmTitle" class="text-base font-bold text-white">ยืนยันการแลกของรางวัล</h3>
+      <p id="confirmMessage" class="text-xs text-burn-muted leading-relaxed">-</p>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button onclick="closeModal('confirmModal')" class="py-2.5 rounded-xl bg-burn-elevated text-xs font-semibold text-neutral-300">ยกเลิก</button>
+        <button id="confirmProceedBtn" class="py-2.5 rounded-xl burn-gradient-btn text-xs font-bold text-white">ยืนยันแลกสิทธิ์</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Result / Alert Modal -->
   <div id="alertModal" onclick="closeModal('alertModal')" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-6">
     <div onclick="event.stopPropagation()" class="bg-burn-card border border-white/15 rounded-3xl p-6 max-w-xs w-full text-center space-y-4">
@@ -494,7 +629,7 @@
   <script>
     /**
      * ========================================================================
-     * การตั้งค่าเชื่อมต่อระบบ (กรุณานำ URL จาก Google Apps Script และ LIFF ID มาใส่)
+     * การตั้งค่าเชื่อมต่อระบบ (BURN : เบิร์น)
      * ========================================================================
      */
     const CONFIG = {
@@ -517,6 +652,58 @@
       isSpinning: false
     };
 
+    // สร้าง Favicon โลโก้ BURN : เบิร์น แบบไดนามิก
+    function setupBrandFavicon() {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 128;
+        canvas.height = 128;
+        const ctx = canvas.getContext('2d');
+        const s = 128 / 200;
+
+        ctx.fillStyle = '#070707';
+        ctx.fillRect(0, 0, 128, 128);
+
+        ctx.beginPath();
+        ctx.arc(100 * s, 100 * s, 92 * s, 0, Math.PI * 2);
+        ctx.fillStyle = '#0C0C0C';
+        ctx.fill();
+        ctx.lineWidth = 4 * s;
+        ctx.strokeStyle = '#F2C288';
+        ctx.stroke();
+
+        ctx.strokeStyle = '#F6C992';
+        ctx.lineWidth = 5.5 * s;
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(80 * s, 30 * s);
+        ctx.lineTo(120 * s, 30 * s);
+        ctx.quadraticCurveTo(131 * s, 30 * s, 125 * s, 40 * s);
+        ctx.lineTo(100 * s, 68 * s);
+        ctx.lineTo(74 * s, 96 * s);
+        ctx.quadraticCurveTo(68 * s, 106 * s, 80 * s, 106 * s);
+        ctx.lineTo(120 * s, 106 * s);
+        ctx.quadraticCurveTo(132 * s, 106 * s, 126 * s, 96 * s);
+        ctx.lineTo(100 * s, 68 * s);
+        ctx.lineTo(75 * s, 40 * s);
+        ctx.quadraticCurveTo(69 * s, 30 * s, 80 * s, 30 * s);
+        ctx.closePath();
+        ctx.stroke();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `italic 800 ${26 * s}px Prompt, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText('BURN', 100 * s, 134 * s);
+
+        ctx.fillStyle = '#E5B074';
+        ctx.font = `700 ${26 * s}px Prompt, sans-serif`;
+        ctx.fillText('เบิร์น', 100 * s, 160 * s);
+
+        const faviconEl = document.getElementById('dynamicFavicon');
+        if (faviconEl) faviconEl.href = canvas.toDataURL('image/png');
+      } catch (e) {}
+    }
+
     // เรียก API ไปยัง Google Apps Script
     async function callGasApi(payload) {
       const response = await fetch(CONFIG.GAS_URL, {
@@ -529,6 +716,7 @@
 
     // เริ่มต้นการทำงานของ LINE LIFF
     async function initApp() {
+      setupBrandFavicon();
       try {
         const urlParams = new URLSearchParams(window.location.search);
         state.referralId = urlParams.get('ref') || '';
@@ -542,7 +730,6 @@
           }
           state.profile = await liff.getProfile();
         } else {
-          // โหมดทดสอบบนเบราว์เซอร์ทั่วไป (ก่อนใส่ LIFF ID จริง)
           state.profile = {
             userId: 'U_DEMO_BURN_001',
             displayName: 'คุณลูกค้า BURN (Demo)',
@@ -578,7 +765,7 @@
         state.wheelSlices = res.wheelSlices || [];
         state.checkedInToday = res.checkedInToday;
         state.nearestExpiry = res.nearestExpiry;
-        state.liffUrl = res.liffUrl || window.location.origin + window.location.pathname;
+        state.liffUrl = res.liffUrl || `https://liff.line.me/${CONFIG.LIFF_ID}`;
 
         document.getElementById('onboardingScreen').classList.add('hidden');
         document.getElementById('mainApp').classList.remove('hidden');
@@ -643,7 +830,7 @@
       const m = state.member;
       document.getElementById('cardName').innerText = m.displayName;
       document.getElementById('cardPhone').innerText = m.phone;
-      document.getElementById('cardAvatar').src = m.pictureUrl || state.profile.pictureUrl;
+      document.getElementById('cardAvatar').src = m.pictureUrl || state.profile.pictureUrl || 'https://ui-avatars.com/api/?name=BURN&background=FF6B00&color=fff';
       document.getElementById('cardPoints').innerText = m.points.toLocaleString();
       document.getElementById('rewardsUserPoints').innerText = m.points.toLocaleString();
       document.getElementById('cardLifetime').innerText = m.lifetimePoints.toLocaleString();
@@ -678,15 +865,17 @@
       }
 
       // ปุ่มเช็คอินรายวัน
-      const qBtn = document.getElementById('quickCheckInBtn');
       const gBtn = document.getElementById('gameCheckInBtn');
       if (state.checkedInToday) {
         document.getElementById('quickCheckInSub').innerText = 'เช็คอินแล้ววันนี้ ✓';
-        document.getElementById('quickCheckInSub').classList.replace('text-burn-gold', 'text-emerald-400');
+        document.getElementById('quickCheckInSub').classList.remove('text-burn-gold');
+        document.getElementById('quickCheckInSub').classList.add('text-emerald-400');
         gBtn.innerText = 'รับสิทธิ์แล้ววันนี้ ✓';
         gBtn.classList.add('opacity-50');
       } else {
         document.getElementById('quickCheckInSub').innerText = '+1 แต้มฟรี';
+        document.getElementById('quickCheckInSub').classList.add('text-burn-gold');
+        document.getElementById('quickCheckInSub').classList.remove('text-emerald-400');
         gBtn.innerText = 'เช็คอินเลย';
         gBtn.classList.remove('opacity-50');
       }
@@ -748,12 +937,15 @@
         return;
       }
 
-      container.innerHTML = state.rewards.map(r => {
+      container.innerHTML = state.rewards.map((r, idx) => {
         const canRedeem = state.member.points >= r.points && r.stock > 0;
+        const fallbackImg = 'https://placehold.co/600x400/171717/F2C288?text=BURN+Club';
         return `
           <div class="bg-burn-card border border-white/10 rounded-2xl overflow-hidden flex flex-col">
             <div class="relative h-36 bg-burn-elevated">
-              <img src="${r.imageUrl}" alt="${r.title}" class="w-full h-full object-cover" />
+              <img src="${r.imageUrl || fallbackImg}"
+                   onerror="this.src='${fallbackImg}'"
+                   alt="${r.title}" class="w-full h-full object-cover" />
               <div class="absolute top-2.5 right-2.5 px-3 py-1 rounded-full bg-black/80 backdrop-blur border border-burn-gold/40 text-xs font-bold text-burn-gold">
                 ${r.points} แต้ม
               </div>
@@ -766,7 +958,7 @@
                 <h3 class="text-sm font-bold text-white">${r.title}</h3>
                 <p class="text-xs text-burn-muted mt-1 line-clamp-2">${r.detail}</p>
               </div>
-              <button onclick="confirmRedeem('${r.id}', '${r.title.replace(/'/g, "\\'")}', ${r.points})"
+              <button onclick="promptRedeemReward(${idx})"
                 ${!canRedeem ? 'disabled' : ''}
                 class="w-full py-2.5 rounded-xl text-xs font-semibold transition ${
                   canRedeem
@@ -781,22 +973,30 @@
       }).join('');
     }
 
-    async function confirmRedeem(rewardId, title, points) {
-      if (!confirm(`ยืนยันการใช้ ${points} แต้ม เพื่อแลก "${title}" ใช่หรือไม่?`)) return;
+    function promptRedeemReward(index) {
+      const reward = state.rewards[index];
+      if (!reward) return;
 
-      const res = await callGasApi({
-        action: 'redeemReward',
-        userId: state.member.userId,
-        rewardId: rewardId
-      });
+      openConfirmModal(
+        'ยืนยันการแลกของรางวัล',
+        `ใช้ ${reward.points} แต้ม เพื่อแลก "${reward.title}" ใช่หรือไม่?`,
+        async () => {
+          closeModal('confirmModal');
+          const res = await callGasApi({
+            action: 'redeemReward',
+            userId: state.member.userId,
+            rewardId: reward.id
+          });
 
-      if (res.status === 'ok') {
-        await loadDashboardData('rewards');
-        switchRewardSubTab('coupons');
-        openCouponModal(res.coupon);
-      } else {
-        showAlert('⚠️', 'แลกของรางวัลไม่สำเร็จ', res.message);
-      }
+          if (res.status === 'ok') {
+            await loadDashboardData('rewards');
+            switchRewardSubTab('coupons');
+            openCouponModal(res.coupon);
+          } else {
+            showAlert('⚠️', 'แลกของรางวัลไม่สำเร็จ', res.message);
+          }
+        }
+      );
     }
 
     // แสดงคูปองของฉัน
@@ -810,10 +1010,10 @@
         return;
       }
 
-      container.innerHTML = state.coupons.map(c => {
+      container.innerHTML = state.coupons.map((c, idx) => {
         const isActive = c.status === 'พร้อมใช้งาน';
         return `
-          <div onclick='${isActive ? `openCouponModal(${JSON.stringify(c)})` : ''}'
+          <div onclick="${isActive ? `openCouponModalByIndex(${idx})` : ''}"
             class="bg-burn-card border ${isActive ? 'border-burn-orange/40 cursor-pointer active:scale-[0.99]' : 'border-white/5 opacity-60'} rounded-2xl p-4 flex items-center justify-between transition">
             <div class="space-y-1 pr-3">
               <div class="flex items-center gap-2">
@@ -829,6 +1029,11 @@
           </div>
         `;
       }).join('');
+    }
+
+    function openCouponModalByIndex(index) {
+      const coupon = state.coupons[index];
+      if (coupon) openCouponModal(coupon);
     }
 
     function openCouponModal(coupon) {
@@ -863,7 +1068,6 @@
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       for (let i = 0; i < numSlices; i++) {
-        // เริ่มวาดให้ช่องที่ 0 อยู่ตรงเข็มชี้ด้านบน (-90 องศา)
         const angle = -Math.PI / 2 - arc / 2 + i * arc;
         ctx.beginPath();
         ctx.fillStyle = slices[i].color || (i % 2 === 0 ? '#FF6B00' : '#171717');
@@ -876,7 +1080,6 @@
         ctx.lineWidth = 1.5;
         ctx.stroke();
 
-        // วาดข้อความบนช่อง
         ctx.save();
         ctx.translate(centerX, centerY);
         ctx.rotate(angle + arc / 2);
@@ -917,7 +1120,6 @@
 
         const numSlices = state.wheelSlices.length || 6;
         const sliceAngle = 360 / numSlices;
-        // คำนวณมุมให้ช่อง winningIndex มาหยุดตรงเข็มด้านบนพอดี
         const targetAngle = 360 - (res.winningIndex * sliceAngle);
         const currentMod = state.wheelRotation % 360;
         const extraSpins = 360 * 6;
@@ -951,7 +1153,7 @@
 
     // แชร์ลิงก์ชวนเพื่อนเข้าแชท LINE ผ่าน shareTargetPicker
     async function shareReferral() {
-      const baseUrl = state.liffUrl || (window.location.origin + window.location.pathname);
+      const baseUrl = state.liffUrl || `https://liff.line.me/${CONFIG.LIFF_ID}`;
       const sep = baseUrl.includes('?') ? '&' : '?';
       const inviteUrl = `${baseUrl}${sep}ref=${encodeURIComponent(state.member.userId)}`;
 
@@ -1014,10 +1216,17 @@
     }
 
     function copyReferralLink() {
-      const baseUrl = state.liffUrl || (window.location.origin + window.location.pathname);
+      const baseUrl = state.liffUrl || `https://liff.line.me/${CONFIG.LIFF_ID}`;
       const sep = baseUrl.includes('?') ? '&' : '?';
       const inviteUrl = `${baseUrl}${sep}ref=${encodeURIComponent(state.member.userId)}`;
-      navigator.clipboard.writeText(inviteUrl);
+
+      const tempInput = document.createElement('input');
+      tempInput.value = inviteUrl;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
       showAlert('📋', 'คัดลอกลิงก์ชวนเพื่อนแล้ว', 'ส่งลิงก์นี้ให้เพื่อนในแชท LINE ได้เลย เมื่อเพื่อนสมัครและมาใช้บริการครั้งแรก รับฟรี +5 แต้มทั้งคู่!');
     }
 
@@ -1096,6 +1305,14 @@
       icon.classList.add('animate-spin');
       await loadDashboardData(currentTab);
       setTimeout(() => icon.classList.remove('animate-spin'), 400);
+    }
+
+    function openConfirmModal(title, message, onProceed) {
+      document.getElementById('confirmTitle').innerText = title;
+      document.getElementById('confirmMessage').innerText = message;
+      const proceedBtn = document.getElementById('confirmProceedBtn');
+      proceedBtn.onclick = onProceed;
+      document.getElementById('confirmModal').classList.remove('hidden');
     }
 
     function showAlert(icon, title, message) {
