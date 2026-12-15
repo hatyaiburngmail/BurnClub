@@ -19,7 +19,7 @@
   <!-- Google Fonts: Prompt -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -264,7 +264,12 @@
 
       <!-- Manual Search Box -->
       <div class="bg-burn-card border border-white/10 rounded-2xl p-4 space-y-3">
-        <label class="block text-xs font-medium text-burn-muted">ค้นหาสมาชิก (เบอร์โทรศัพท์ / ชื่อ LINE / User ID)</label>
+        <div class="flex items-center justify-between">
+          <label class="text-xs font-medium text-burn-muted">ค้นหาสมาชิก (เบอร์โทรศัพท์ / ชื่อ LINE / User ID)</label>
+          <button type="button" onclick="browseAllMembersInPos()" class="text-[11px] font-semibold text-burn-gold hover:underline">
+            ดูรายชื่อทั้งหมด ▾
+          </button>
+        </div>
         <div class="flex gap-2">
           <input type="text" id="memberSearchInput" onkeydown="if(event.key==='Enter') searchMember()" placeholder="เช่น 0812345678 หรือชื่อลูกค้า"
             class="flex-1 px-4 py-3 rounded-xl bg-burn-elevated border border-white/10 text-white placeholder-neutral-500 text-sm focus:outline-none focus:border-burn-orange" />
@@ -273,25 +278,33 @@
           </button>
         </div>
 
-        <!-- Search Results List (กรณีพบหลายคน) -->
-        <div id="searchResultsList" class="hidden space-y-2 pt-2 border-t border-white/10"></div>
+        <!-- Search Results List (กรณีพบหลายคนหรือกดดูทั้งหมด) -->
+        <div id="searchResultsList" class="hidden space-y-2 pt-2 border-t border-white/10 max-h-60 overflow-y-auto"></div>
       </div>
 
       <!-- Selected Member & Add Points Form -->
       <div id="selectedMemberCard" class="hidden bg-burn-card border border-burn-gold/40 rounded-3xl p-5 space-y-5 shadow-xl">
         <!-- Customer Profile Summary -->
-        <div class="flex items-center justify-between pb-4 border-b border-white/10">
-          <div class="flex items-center gap-3">
-            <img id="posMemberAvatar" src="" alt="Avatar" class="w-12 h-12 rounded-full object-cover border-2 border-burn-orange" />
-            <div>
-              <h3 id="posMemberName" class="text-base font-bold text-white">-</h3>
-              <p id="posMemberPhone" class="text-xs text-burn-muted">-</p>
+        <div class="flex items-start justify-between pb-4 border-b border-white/10 gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img id="posMemberAvatar" src=""
+                 onerror="this.src='https://ui-avatars.com/api/?name=BURN&background=FF6B00&color=fff'"
+                 alt="Avatar" class="w-12 h-12 rounded-full object-cover border-2 border-burn-orange shrink-0" />
+            <div class="min-w-0">
+              <h3 id="posMemberName" class="text-base font-bold text-white truncate">-</h3>
+              <p class="text-xs text-burn-muted">
+                <span id="posMemberPhone">-</span>
+                <span id="posMemberBirthday" class="ml-1.5 text-[11px] text-neutral-400"></span>
+              </p>
               <span id="posMemberTierBadge" class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-burn-gold/15 text-burn-gold border border-burn-gold/30">
                 BURN Silver (x1.0)
               </span>
             </div>
           </div>
-          <div class="text-right">
+          <div class="text-right shrink-0 flex flex-col items-end">
+            <button type="button" onclick="clearSelectedMember()" class="text-[11px] text-burn-muted hover:text-burn-crimson mb-1">
+              ✕ เปลี่ยนลูกค้า
+            </button>
             <p class="text-[11px] text-burn-muted">แต้มคงเหลือ</p>
             <p id="posMemberPoints" class="text-2xl font-bold text-burn-gold">0</p>
             <p class="text-[10px] text-neutral-400">สะสมรวม <span id="posMemberLifetime">0</span></p>
@@ -302,7 +315,10 @@
         <div class="space-y-2.5">
           <div class="flex items-center justify-between">
             <label class="text-xs font-semibold text-white">ยอดซื้อสุทธิ (บาท) <span class="text-burn-red">*</span></label>
-            <span class="text-[11px] text-burn-muted">100 บาท = 1 แต้ม (ปัดเศษลง)</span>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] text-burn-muted">100 บาท = 1 แต้ม</span>
+              <button type="button" onclick="clearNetAmount()" class="text-[11px] text-burn-crimson hover:underline">ล้างยอด</button>
+            </div>
           </div>
           <input type="number" id="posNetAmount" oninput="updatePointsPreview()" min="0" step="1" placeholder="ระบุยอดเงิน เช่น 650"
             class="w-full px-4 py-3.5 rounded-2xl bg-burn-elevated border border-white/15 text-xl font-bold text-white placeholder-neutral-600 focus:outline-none focus:border-burn-orange" />
@@ -402,6 +418,14 @@
           <p class="text-[11px] text-neutral-400 pt-1">เวลาที่ตัดสิทธิ์: <span id="resCouponUsedAt">-</span></p>
         </div>
       </div>
+
+      <!-- คำแนะนำการใช้งานสำหรับพนักงาน -->
+      <div class="bg-burn-card/60 border border-white/5 rounded-2xl p-4 space-y-1.5 text-xs text-burn-muted">
+        <p class="font-semibold text-neutral-300">💡 ขั้นตอนตรวจคูปองหน้าร้าน:</p>
+        <p>1. ให้ลูกค้าเปิดเมนู <strong>"แลกสิทธิ์ &gt; คูปองของฉัน"</strong> ในหน้า LINE LIFF</p>
+        <p>2. กดปุ่ม <strong>"📷 สแกนคูปอง"</strong> ด้านบน หรือพิมพ์รหัสขึ้นต้นด้วย <code class="text-burn-gold">CPN-</code></p>
+        <p>3. ระบบจะตรวจสอบวันหมดอายุและเปลี่ยนสถานะคูปองเป็น <strong>"ใช้แล้ว"</strong> ทันที</p>
+      </div>
     </section>
 
     <!-- =================================================================== -->
@@ -417,7 +441,7 @@
         <!-- Target Tier -->
         <div>
           <label class="block text-xs font-semibold text-white mb-1.5">1. เลือกระดับสมาชิกเป้าหมาย (Member Tier)</label>
-          <select id="bcTargetTier" class="w-full px-4 py-3 rounded-xl bg-burn-elevated border border-white/10 text-sm text-white focus:outline-none focus:border-burn-orange">
+          <select id="bcTargetTier" onchange="updateBroadcastPreview()" class="w-full px-4 py-3 rounded-xl bg-burn-elevated border border-white/10 text-sm text-white focus:outline-none focus:border-burn-orange">
             <option value="ALL">ทุกระดับสมาชิก (All Tiers)</option>
             <option value="BURN Silver">เฉพาะ BURN Silver</option>
             <option value="BURN Gold">เฉพาะ BURN Gold</option>
@@ -437,21 +461,21 @@
         <!-- Promo Title -->
         <div>
           <label class="block text-xs font-semibold text-white mb-1.5">3. หัวข้อโปรโมชัน <span class="text-burn-red">*</span></label>
-          <input type="text" id="bcTitle" placeholder="เช่น ศุกร์นี้สายปิ้งย่างห้ามพลาด! รับแต้มคูณ 2"
+          <input type="text" id="bcTitle" oninput="updateBroadcastPreview()" placeholder="เช่น ศุกร์นี้สายปิ้งย่างห้ามพลาด! รับแต้มคูณ 2"
             class="w-full px-4 py-3 rounded-xl bg-burn-elevated border border-white/10 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-burn-orange" />
         </div>
 
         <!-- Promo Subtitle -->
         <div>
           <label class="block text-xs font-semibold text-white mb-1.5">4. รายละเอียดข้อความ <span class="text-burn-red">*</span></label>
-          <textarea id="bcSubtitle" rows="3" placeholder="ระบุรายละเอียดโปรโมชัน เงื่อนไข หรือช่วงเวลา..."
+          <textarea id="bcSubtitle" oninput="updateBroadcastPreview()" rows="3" placeholder="ระบุรายละเอียดโปรโมชัน เงื่อนไข หรือช่วงเวลา..."
             class="w-full px-4 py-3 rounded-xl bg-burn-elevated border border-white/10 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-burn-orange"></textarea>
         </div>
 
         <!-- Promo Image URL -->
         <div>
           <label class="block text-xs font-semibold text-white mb-1.5">5. ลิงก์รูปภาพแบนเนอร์ (ไม่บังคับ - ต้องขึ้นต้นด้วย https://)</label>
-          <input type="url" id="bcImageUrl" placeholder="https://example.com/promo-banner.jpg"
+          <input type="url" id="bcImageUrl" oninput="updateBroadcastPreview()" placeholder="https://example.com/promo-banner.jpg"
             class="w-full px-4 py-3 rounded-xl bg-burn-elevated border border-white/10 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-burn-orange" />
         </div>
 
@@ -459,13 +483,38 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-semibold text-white mb-1.5">ข้อความบนปุ่ม</label>
-            <input type="text" id="bcButtonText" value="เปิดดูสิทธิ์สมาชิก"
+            <input type="text" id="bcButtonText" oninput="updateBroadcastPreview()" value="เปิดดูสิทธิ์สมาชิก"
               class="w-full px-3.5 py-2.5 rounded-xl bg-burn-elevated border border-white/10 text-xs text-white focus:outline-none focus:border-burn-orange" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-white mb-1.5">ลิงก์ปลายทาง</label>
             <input type="url" id="bcButtonUrl"
               class="w-full px-3.5 py-2.5 rounded-xl bg-burn-elevated border border-white/10 text-xs text-white focus:outline-none focus:border-burn-orange" />
+          </div>
+        </div>
+
+        <!-- Live Flex Message Preview -->
+        <div class="pt-2 border-t border-white/10 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold text-burn-gold">👁️ ตัวอย่างข้อความ Flex Message ในแชทลูกค้า</span>
+            <span id="previewBcAudience" class="text-[10px] text-burn-muted">กลุ่มเป้าหมาย: ทั้งหมด</span>
+          </div>
+          <div class="rounded-2xl overflow-hidden border border-white/15 bg-[#171717] max-w-xs mx-auto shadow-xl">
+            <div class="bg-[#0D0D0D] px-4 py-2.5">
+              <p class="text-[10px] font-bold text-[#FF6B00] tracking-wider">BURN : เบิร์น — EXCLUSIVE OFFER</p>
+            </div>
+            <div id="previewBcImageWrapper" class="hidden h-32 bg-black">
+              <img id="previewBcImage" src="" alt="Banner Preview" class="w-full h-full object-cover" onerror="this.parentElement.classList.add('hidden')" />
+            </div>
+            <div class="p-4 space-y-1.5">
+              <p id="previewBcTitle" class="text-sm font-bold text-[#FBBF24]">หัวข้อโปรโมชันจะแสดงที่นี่</p>
+              <p id="previewBcSubtitle" class="text-xs text-neutral-300 leading-relaxed">รายละเอียดข้อความโปรโมชันจะแสดงในส่วนนี้...</p>
+            </div>
+            <div class="px-4 pb-4">
+              <div id="previewBcBtnText" class="w-full py-2 rounded-lg bg-[#FF6B00] text-center text-xs font-bold text-white">
+                เปิดดูสิทธิ์สมาชิก
+              </div>
+            </div>
           </div>
         </div>
 
@@ -476,7 +525,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 4: แดชบอร์ด & ตั้งค่าระบบ (DASHBOARD, REWARDS & WHEEL)          -->
+    <!-- TAB 4: แดชบอร์ด & ตั้งค่าระบบ (DASHBOARD, CRM, REWARDS & WHEEL)     -->
     <!-- =================================================================== -->
     <section id="admin-tab-manage" class="hidden px-5 pt-5 space-y-5">
       <div class="flex items-center justify-between">
@@ -524,21 +573,45 @@
         </div>
       </div>
 
-      <!-- Manage Sub-tabs -->
-      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-burn-card border border-white/10">
-        <button id="manageSubRewardsBtn" onclick="switchManageSubTab('rewards')" class="py-2 rounded-lg text-xs font-semibold burn-gradient-btn text-white">
+      <!-- Manage Sub-tabs (4 Tabs: สมาชิก CRM, ของรางวัล, ตั้งค่าวงล้อ, ประวัติล่าสุด) -->
+      <div class="grid grid-cols-4 gap-1 p-1 rounded-xl bg-burn-card border border-white/10">
+        <button id="manageSubMembersBtn" onclick="switchManageSubTab('members')" class="py-2 rounded-lg text-[11px] font-semibold burn-gradient-btn text-white">
+          สมาชิก CRM
+        </button>
+        <button id="manageSubRewardsBtn" onclick="switchManageSubTab('rewards')" class="py-2 rounded-lg text-[11px] font-semibold text-burn-muted">
           ของรางวัล
         </button>
-        <button id="manageSubWheelBtn" onclick="switchManageSubTab('wheel')" class="py-2 rounded-lg text-xs font-semibold text-burn-muted">
+        <button id="manageSubWheelBtn" onclick="switchManageSubTab('wheel')" class="py-2 rounded-lg text-[11px] font-semibold text-burn-muted">
           ตั้งค่าวงล้อ
         </button>
-        <button id="manageSubTxnsBtn" onclick="switchManageSubTab('txns')" class="py-2 rounded-lg text-xs font-semibold text-burn-muted">
+        <button id="manageSubTxnsBtn" onclick="switchManageSubTab('txns')" class="py-2 rounded-lg text-[11px] font-semibold text-burn-muted">
           ประวัติล่าสุด
         </button>
       </div>
 
-      <!-- Sub-tab 1: Rewards Manager -->
-      <div id="manage-sub-rewards" class="space-y-4">
+      <!-- Sub-tab 1: Member CRM Directory -->
+      <div id="manage-sub-members" class="space-y-3">
+        <div class="bg-burn-card border border-white/10 rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex gap-2">
+            <input type="text" id="crmDirectorySearch" oninput="renderCrmMembersDirectory()" placeholder="กรองชื่อ / เบอร์โทร / แท็ก..."
+              class="flex-1 px-3.5 py-2 rounded-xl bg-burn-elevated border border-white/10 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-burn-orange" />
+            <select id="crmDirectoryTierFilter" onchange="renderCrmMembersDirectory()" class="px-2.5 py-2 rounded-xl bg-burn-elevated border border-white/10 text-xs text-white focus:outline-none">
+              <option value="ALL">ทุก Tier</option>
+              <option value="BURN Silver">Silver</option>
+              <option value="BURN Gold">Gold</option>
+              <option value="BURN Black VIP">Black VIP</option>
+            </select>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-burn-muted">
+            <span id="crmDirectoryCountText">กำลังโหลดรายชื่อสมาชิก...</span>
+            <button type="button" onclick="loadAllMembersDirectory(true)" class="text-burn-gold hover:underline">↻ อัปเดตรายชื่อ</button>
+          </div>
+        </div>
+        <div id="crmMembersDirectoryList" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Sub-tab 2: Rewards Manager -->
+      <div id="manage-sub-rewards" class="hidden space-y-4">
         <div class="bg-burn-card border border-white/10 rounded-3xl p-4 space-y-3">
           <div class="flex items-center justify-between">
             <h3 id="rewardFormHeading" class="text-xs font-bold text-burn-gold">+ เพิ่มของรางวัลใหม่</h3>
@@ -580,12 +653,17 @@
         <div id="adminRewardsList" class="space-y-2.5"></div>
       </div>
 
-      <!-- Sub-tab 2: Lucky Wheel Manager -->
+      <!-- Sub-tab 3: Lucky Wheel Manager -->
       <div id="manage-sub-wheel" class="hidden space-y-3">
         <div class="bg-burn-card border border-white/10 rounded-3xl p-4 space-y-3">
-          <div>
-            <h3 class="text-xs font-bold text-burn-gold">ตั้งค่าช่องรางวัลวงล้อ (6 ช่อง)</h3>
-            <p class="text-[11px] text-burn-muted">กำหนดข้อความ ประเภทรางวัล มูลค่า สีพื้นหลัง และน้ำหนักโอกาสออก</p>
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-xs font-bold text-burn-gold">ตั้งค่าช่องรางวัลวงล้อ (6 ช่อง)</h3>
+              <p class="text-[11px] text-burn-muted">กำหนดข้อความ ประเภทรางวัล มูลค่า สี และน้ำหนักโอกาสออก</p>
+            </div>
+            <span id="wheelTotalWeightBadge" class="px-2.5 py-1 rounded-full bg-burn-elevated text-[10px] font-semibold text-burn-orange">
+              รวมน้ำหนัก: 100
+            </span>
           </div>
           <div id="wheelConfigList" class="space-y-3"></div>
           <button id="saveWheelBtn" onclick="submitSaveWheel()" class="w-full py-3.5 rounded-xl burn-gradient-btn text-xs font-bold text-white shadow">
@@ -594,8 +672,16 @@
         </div>
       </div>
 
-      <!-- Sub-tab 3: Recent Transactions -->
+      <!-- Sub-tab 4: Recent Transactions -->
       <div id="manage-sub-txns" class="hidden space-y-2.5">
+        <div class="flex items-center justify-between bg-burn-card border border-white/10 rounded-2xl px-3.5 py-2.5">
+          <span class="text-xs font-semibold text-white">กรองประเภทรายการ</span>
+          <select id="adminTxnFilter" onchange="renderRecentTransactions()" class="bg-burn-elevated border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none">
+            <option value="ALL">ทั้งหมด (20 ล่าสุด)</option>
+            <option value="EARN">แจกแต้ม (+)</option>
+            <option value="SPEND">แลก/ใช้แต้ม (-)</option>
+          </select>
+        </div>
         <div id="adminRecentTxnsList" class="space-y-2"></div>
       </div>
     </section>
@@ -644,7 +730,7 @@
     <div onclick="event.stopPropagation()" class="bg-burn-card border border-white/15 rounded-3xl p-6 max-w-xs w-full text-center space-y-4">
       <div id="adminAlertIcon" class="text-4xl">✅</div>
       <h3 id="adminAlertTitle" class="text-base font-bold text-white">สำเร็จ</h3>
-      <p id="adminAlertMsg" class="text-xs text-burn-muted leading-relaxed">-</p>
+      <p id="adminAlertMsg" class="text-xs text-burn-muted leading-relaxed whitespace-pre-line">-</p>
       <button onclick="document.getElementById('adminAlertModal').classList.add('hidden')" class="w-full py-2.5 rounded-xl burn-gradient-btn text-xs font-semibold text-white">ตกลง</button>
     </div>
   </div>
@@ -654,7 +740,7 @@
     <div onclick="event.stopPropagation()" class="bg-burn-card border border-burn-orange/40 rounded-3xl p-6 max-w-xs w-full text-center space-y-4">
       <div class="text-4xl">📣</div>
       <h3 id="adminConfirmTitle" class="text-base font-bold text-white">ยืนยันการทำรายการ</h3>
-      <p id="adminConfirmMsg" class="text-xs text-burn-muted leading-relaxed">-</p>
+      <p id="adminConfirmMsg" class="text-xs text-burn-muted leading-relaxed whitespace-pre-line">-</p>
       <div class="grid grid-cols-2 gap-2.5 pt-1">
         <button onclick="closeConfirmModal()" class="py-2.5 rounded-xl bg-burn-elevated text-xs font-semibold text-neutral-300">ยกเลิก</button>
         <button id="adminConfirmProceedBtn" class="py-2.5 rounded-xl burn-gradient-btn text-xs font-bold text-white">ยืนยันส่งเลย</button>
@@ -755,6 +841,7 @@
       selectedMemberTags: [],
       availableTags: [...DEFAULT_CRM_TAGS],
       broadcastSelectedTags: [],
+      allMembersCache: [],
       rewards: [],
       wheelSlices: [],
       recentTransactions: [],
@@ -772,7 +859,7 @@
     }
 
     // =========================================================================
-    // 1. PIN LOGIN LOGIC
+    // 1. PIN LOGIN LOGIC (รองรับทั้งปุ่มกดบนหน้าจอและคีย์บอร์ด)
     // =========================================================================
     function updatePinDots() {
       for (let i = 0; i < 6; i++) {
@@ -810,6 +897,18 @@
       updatePinDots();
     }
 
+    document.addEventListener('keydown', (e) => {
+      const loginVisible = !document.getElementById('pinLoginScreen').classList.contains('hidden');
+      if (!loginVisible) return;
+      if (/^[0-9]$/.test(e.key)) {
+        pressPin(e.key);
+      } else if (e.key === 'Backspace') {
+        backspacePin();
+      } else if (e.key === 'Escape') {
+        clearPin();
+      }
+    });
+
     async function verifyPinLogin() {
       const pinToCheck = adminState.enteredPin;
       document.getElementById('pinErrorText').innerText = 'กำลังตรวจสอบรหัส PIN...';
@@ -827,6 +926,7 @@
           document.getElementById('adminApp').classList.remove('hidden');
           document.getElementById('bcButtonUrl').value = CONFIG.LIFF_URL;
           await loadAdminDashboard();
+          await loadAllMembersDirectory(false);
         } else {
           sessionStorage.removeItem('BURN_ADMIN_PIN');
           document.getElementById('pinErrorText').innerText = res.message || 'รหัส PIN ไม่ถูกต้อง';
@@ -893,10 +993,45 @@
       }
     }
 
+    async function browseAllMembersInPos() {
+      const resultsList = document.getElementById('searchResultsList');
+      if (!resultsList.classList.contains('hidden') && document.getElementById('memberSearchInput').value.trim() === '') {
+        resultsList.classList.add('hidden');
+        return;
+      }
+      document.getElementById('memberSearchInput').value = '';
+      if (adminState.allMembersCache.length === 0) {
+        await loadAllMembersDirectory(false);
+      }
+      if (adminState.allMembersCache.length === 0) {
+        showAdminAlert('😕', 'ยังไม่มีสมาชิก', 'ยังไม่มีข้อมูลสมาชิกในระบบครับ');
+        return;
+      }
+      resultsList.classList.remove('hidden');
+      resultsList.innerHTML = `<p class="text-[11px] text-burn-muted">รายชื่อสมาชิกทั้งหมด (${adminState.allMembersCache.length} คน — แตะเพื่อเลือก):</p>` +
+        adminState.allMembersCache.map((m, idx) => `
+          <button type="button" onclick="selectMemberFromCache(${idx})"
+            class="w-full p-3 rounded-xl bg-burn-elevated hover:bg-white/10 border border-white/10 flex items-center justify-between text-left transition">
+            <div>
+              <p class="text-xs font-bold text-white">${m.displayName}</p>
+              <p class="text-[11px] text-burn-muted">${m.phone} • ${m.tier}</p>
+            </div>
+            <span class="text-xs font-bold text-burn-gold">${m.points} แต้ม</span>
+          </button>
+        `).join('');
+    }
+
+    function selectMemberFromCache(index) {
+      const member = adminState.allMembersCache[index];
+      if (!member) return;
+      document.getElementById('searchResultsList').classList.add('hidden');
+      selectMemberForPos(member);
+    }
+
     async function searchMember() {
       const query = document.getElementById('memberSearchInput').value.trim();
       if (!query) {
-        showAdminAlert('🔍', 'ระบุข้อมูลค้นหา', 'กรุณากรอกเบอร์โทรศัพท์ ชื่อลูกค้า หรือสแกน QR Code ก่อนครับ');
+        await browseAllMembersInPos();
         return;
       }
 
@@ -923,10 +1058,11 @@
           resultsList.classList.add('hidden');
           selectMemberForPos(res.members[0]);
         } else {
+          window._lastSearchMatches = res.members;
           resultsList.classList.remove('hidden');
           resultsList.innerHTML = `<p class="text-[11px] text-burn-muted">พบสมาชิก ${res.members.length} รายการ (แตะเพื่อเลือก):</p>` +
             res.members.map((m, idx) => `
-              <button type="button" onclick='selectMemberForPos(${JSON.stringify(m).replace(/'/g, "&#39;")})'
+              <button type="button" onclick="selectMemberFromSearch(${idx})"
                 class="w-full p-3 rounded-xl bg-burn-elevated hover:bg-white/10 border border-white/10 flex items-center justify-between text-left transition">
                 <div>
                   <p class="text-xs font-bold text-white">${m.displayName}</p>
@@ -939,6 +1075,14 @@
       } finally {
         btn.disabled = false;
         btn.innerText = 'ค้นหา';
+      }
+    }
+
+    function selectMemberFromSearch(index) {
+      const list = window._lastSearchMatches || [];
+      if (list[index]) {
+        document.getElementById('searchResultsList').classList.add('hidden');
+        selectMemberForPos(list[index]);
       }
     }
 
@@ -957,6 +1101,7 @@
       document.getElementById('posMemberAvatar').src = member.pictureUrl || 'https://ui-avatars.com/api/?name=BURN&background=FF6B00&color=fff';
       document.getElementById('posMemberName').innerText = member.displayName;
       document.getElementById('posMemberPhone').innerText = member.phone;
+      document.getElementById('posMemberBirthday').innerText = member.birthday ? `🎂 ${member.birthday}` : '';
       document.getElementById('posMemberTierBadge').innerText = `👑 ${member.tier} (x${Number(member.multiplier).toFixed(1)})`;
       document.getElementById('posMemberPoints').innerText = Number(member.points).toLocaleString();
       document.getElementById('posMemberLifetime').innerText = Number(member.lifetimePoints).toLocaleString();
@@ -966,10 +1111,22 @@
       renderPosCrmTags();
     }
 
+    function clearSelectedMember() {
+      adminState.selectedMember = null;
+      adminState.selectedMemberTags = [];
+      document.getElementById('selectedMemberCard').classList.add('hidden');
+      document.getElementById('memberSearchInput').value = '';
+    }
+
     function addQuickAmount(amount) {
       const input = document.getElementById('posNetAmount');
       const current = Number(input.value) || 0;
       input.value = current + amount;
+      updatePointsPreview();
+    }
+
+    function clearNetAmount() {
+      document.getElementById('posNetAmount').value = '';
       updatePointsPreview();
     }
 
@@ -1024,6 +1181,7 @@
       }
       input.value = '';
       renderPosCrmTags();
+      renderBroadcastTags();
     }
 
     async function submitAddPoints() {
@@ -1065,6 +1223,7 @@
           updatePointsPreview();
 
           await loadAdminDashboard();
+          await loadAllMembersDirectory(false);
         } else {
           showAdminAlert('⚠️', 'เกิดข้อผิดพลาด', res.message || 'ไม่สามารถบันทึกแต้มได้');
         }
@@ -1154,7 +1313,7 @@
     }
 
     // =========================================================================
-    // 4. TARGETED FLEX BROADCAST
+    // 4. TARGETED FLEX BROADCAST & LIVE PREVIEW
     // =========================================================================
     function renderBroadcastTags() {
       const container = document.getElementById('bcTagsContainer');
@@ -1171,6 +1330,7 @@
           </button>
         `;
       }).join('');
+      updateBroadcastPreview();
     }
 
     function toggleBroadcastTag(tag) {
@@ -1181,6 +1341,31 @@
         adminState.broadcastSelectedTags.push(tag);
       }
       renderBroadcastTags();
+    }
+
+    function updateBroadcastPreview() {
+      const title = document.getElementById('bcTitle').value.trim() || 'หัวข้อโปรโมชันจะแสดงที่นี่';
+      const subtitle = document.getElementById('bcSubtitle').value.trim() || 'รายละเอียดข้อความโปรโมชันจะแสดงในส่วนนี้...';
+      const imageUrl = document.getElementById('bcImageUrl').value.trim();
+      const btnText = document.getElementById('bcButtonText').value.trim() || 'เปิดดูสิทธิ์สมาชิก';
+      const tier = document.getElementById('bcTargetTier').value;
+
+      document.getElementById('previewBcTitle').innerText = title;
+      document.getElementById('previewBcSubtitle').innerText = subtitle;
+      document.getElementById('previewBcBtnText').innerText = btnText;
+
+      const imgWrap = document.getElementById('previewBcImageWrapper');
+      const imgEl = document.getElementById('previewBcImage');
+      if (imageUrl && imageUrl.startsWith('http')) {
+        imgEl.src = imageUrl;
+        imgWrap.classList.remove('hidden');
+      } else {
+        imgWrap.classList.add('hidden');
+      }
+
+      const tierLabel = tier === 'ALL' ? 'ทุก Tier' : tier;
+      const tagText = adminState.broadcastSelectedTags.length > 0 ? ` + ${adminState.broadcastSelectedTags.length} แท็ก` : '';
+      document.getElementById('previewBcAudience').innerText = `เป้าหมาย: ${tierLabel}${tagText}`;
     }
 
     function confirmSendBroadcast() {
@@ -1228,6 +1413,7 @@
           document.getElementById('bcTitle').value = '';
           document.getElementById('bcSubtitle').value = '';
           document.getElementById('bcImageUrl').value = '';
+          updateBroadcastPreview();
         } else {
           showAdminAlert('⚠️', 'ส่งบรอดแคสต์ไม่สำเร็จ', res.message || 'เกิดข้อผิดพลาด');
         }
@@ -1238,7 +1424,7 @@
     }
 
     // =========================================================================
-    // 5. DASHBOARD STATS, REWARDS MANAGER & WHEEL SETTINGS
+    // 5. DASHBOARD STATS, CRM DIRECTORY, REWARDS MANAGER & WHEEL SETTINGS
     // =========================================================================
     async function loadAdminDashboard() {
       try {
@@ -1280,6 +1466,87 @@
       }
     }
 
+    async function loadAllMembersDirectory(showToast = false) {
+      try {
+        const res = await callAdminApi({
+          action: 'adminSearchMember',
+          pin: adminState.verifiedPin,
+          query: '0'
+        });
+        if (res.status === 'ok' && Array.isArray(res.members)) {
+          adminState.allMembersCache = res.members;
+        } else {
+          adminState.allMembersCache = [];
+        }
+        renderCrmMembersDirectory();
+        if (showToast) {
+          showAdminAlert('👥', 'อัปเดตรายชื่อแล้ว', `โหลดข้อมูลสมาชิกทั้งหมด ${adminState.allMembersCache.length} คนเรียบร้อย`);
+        }
+      } catch (err) {
+        console.error('Member directory load error:', err);
+      }
+    }
+
+    function renderCrmMembersDirectory() {
+      const container = document.getElementById('crmMembersDirectoryList');
+      const countText = document.getElementById('crmDirectoryCountText');
+      if (!container) return;
+
+      const keyword = (document.getElementById('crmDirectorySearch')?.value || '').trim().toLowerCase();
+      const tierFilter = document.getElementById('crmDirectoryTierFilter')?.value || 'ALL';
+
+      const filtered = adminState.allMembersCache.filter(m => {
+        const tierOk = tierFilter === 'ALL' || m.tier === tierFilter;
+        const tagsStr = Array.isArray(m.tags) ? m.tags.join(' ').toLowerCase() : '';
+        const textOk = !keyword ||
+          m.displayName.toLowerCase().includes(keyword) ||
+          m.phone.includes(keyword) ||
+          tagsStr.includes(keyword);
+        return tierOk && textOk;
+      });
+
+      if (countText) {
+        countText.innerText = `แสดง ${filtered.length} จากทั้งหมด ${adminState.allMembersCache.length} คน`;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<p class="text-center text-xs text-burn-muted py-6">ไม่พบรายชื่อสมาชิกที่ตรงกับเงื่อนไข</p>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(m => {
+        const tagsHtml = (m.tags && m.tags.length > 0)
+          ? `<div class="flex flex-wrap gap-1 mt-1.5">${m.tags.map(t => `<span class="px-2 py-0.5 rounded-full bg-burn-orange/15 text-burn-orange text-[10px]">${t}</span>`).join('')}</div>`
+          : '';
+        return `
+          <div class="bg-burn-card border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="${m.pictureUrl || 'https://ui-avatars.com/api/?name=BURN&background=FF6B00&color=fff'}"
+                   onerror="this.src='https://ui-avatars.com/api/?name=BURN&background=FF6B00&color=fff'"
+                   alt="${m.displayName}" class="w-10 h-10 rounded-full object-cover shrink-0 border border-white/15" />
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-white truncate">${m.displayName}</p>
+                <p class="text-[11px] text-burn-muted">${m.phone} • <span class="text-burn-gold">${m.tier}</span></p>
+                <p class="text-[10px] text-neutral-400">คงเหลือ <strong class="text-white">${m.points}</strong> แต้ม (ตลอดชีพ ${m.lifetimePoints})</p>
+                ${tagsHtml}
+              </div>
+            </div>
+            <button type="button" onclick="selectMemberFromDirectory('${m.userId}')"
+              class="px-3 py-2 rounded-xl burn-gradient-btn text-[11px] font-semibold text-white shrink-0 shadow">
+              + สะสมแต้ม
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectMemberFromDirectory(userId) {
+      const found = adminState.allMembersCache.find(m => m.userId === userId);
+      if (!found) return;
+      switchAdminTab('pos');
+      selectMemberForPos(found);
+    }
+
     function renderAdminRewards() {
       const container = document.getElementById('adminRewardsList');
       if (adminState.rewards.length === 0) {
@@ -1287,7 +1554,7 @@
         return;
       }
 
-      container.innerHTML = adminState.rewards.map(r => `
+      container.innerHTML = adminState.rewards.map((r, idx) => `
         <div class="bg-burn-card border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
             <img src="${r.imageUrl || 'https://placehold.co/100x100/171717/FF6B00?text=BURN'}"
@@ -1304,7 +1571,7 @@
               <p class="text-[10px] text-burn-muted">คงเหลือ ${r.stock} สิทธิ์</p>
             </div>
           </div>
-          <button type="button" onclick='editRewardItem(${JSON.stringify(r).replace(/'/g, "&#39;")})'
+          <button type="button" onclick="editRewardByIndex(${idx})"
             class="px-3 py-1.5 rounded-xl bg-burn-elevated border border-white/10 text-[11px] font-semibold text-white shrink-0 hover:border-burn-orange">
             แก้ไข
           </button>
@@ -1312,7 +1579,9 @@
       `).join('');
     }
 
-    function editRewardItem(reward) {
+    function editRewardByIndex(index) {
+      const reward = adminState.rewards[index];
+      if (!reward) return;
       document.getElementById('rewardFormHeading').innerText = `✏️ แก้ไขของรางวัล (${reward.id})`;
       document.getElementById('editRewardId').value = reward.id;
       document.getElementById('rewardTitleInput').value = reward.title;
@@ -1389,7 +1658,10 @@
       container.innerHTML = slices.map((s, idx) => `
         <div class="p-3 rounded-2xl bg-burn-elevated/80 border border-white/10 space-y-2">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-burn-orange">ช่องที่ ${idx + 1}</span>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-burn-orange">ช่องที่ ${idx + 1}</span>
+              <span id="wheelWeightPct_${idx}" class="text-[10px] px-2 py-0.5 rounded-full bg-black/50 text-burn-gold">0%</span>
+            </div>
             <div class="flex items-center gap-1.5">
               <span class="text-[10px] text-burn-muted">สีช่อง:</span>
               <input type="color" id="wheelColor_${idx}" value="${s.color || '#FF6B00'}" class="w-6 h-6 rounded bg-transparent border-0 cursor-pointer" />
@@ -1416,11 +1688,33 @@
             </div>
             <div>
               <label class="block text-[10px] text-burn-muted mb-0.5">น้ำหนักโอกาส</label>
-              <input type="number" id="wheelWeight_${idx}" min="0" value="${s.weight}" class="w-full px-2.5 py-1.5 rounded-lg bg-burn-bg border border-white/10 text-xs text-white" />
+              <input type="number" id="wheelWeight_${idx}" oninput="recalculateWheelProbabilities()" min="0" value="${s.weight}" class="w-full px-2.5 py-1.5 rounded-lg bg-burn-bg border border-white/10 text-xs text-white" />
             </div>
           </div>
         </div>
       `).join('');
+
+      recalculateWheelProbabilities();
+    }
+
+    function recalculateWheelProbabilities() {
+      let total = 0;
+      const weights = [];
+      for (let i = 0; i < 6; i++) {
+        const w = Math.max(0, Number(document.getElementById(`wheelWeight_${i}`)?.value) || 0);
+        weights.push(w);
+        total += w;
+      }
+      const badge = document.getElementById('wheelTotalWeightBadge');
+      if (badge) badge.innerText = `รวมน้ำหนัก: ${total}`;
+
+      for (let i = 0; i < 6; i++) {
+        const pctEl = document.getElementById(`wheelWeightPct_${i}`);
+        if (pctEl) {
+          const pct = total > 0 ? ((weights[i] / total) * 100).toFixed(1) : '0.0';
+          pctEl.innerText = `โอกาส ${pct}%`;
+        }
+      }
     }
 
     async function submitSaveWheel() {
@@ -1461,12 +1755,21 @@
 
     function renderRecentTransactions() {
       const container = document.getElementById('adminRecentTxnsList');
-      if (adminState.recentTransactions.length === 0) {
-        container.innerHTML = '<p class="text-center text-xs text-burn-muted py-6">ยังไม่มีประวัติธุรกรรม</p>';
+      const filter = document.getElementById('adminTxnFilter')?.value || 'ALL';
+
+      const filtered = adminState.recentTransactions.filter(t => {
+        const pts = Number(t.points) || 0;
+        if (filter === 'EARN') return pts > 0;
+        if (filter === 'SPEND') return pts < 0;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<p class="text-center text-xs text-burn-muted py-6">ไม่พบประวัติธุรกรรมในหมวดหมู่นี้</p>';
         return;
       }
 
-      container.innerHTML = adminState.recentTransactions.map(t => {
+      container.innerHTML = filtered.map(t => {
         const isPos = Number(t.points) > 0;
         return `
           <div class="bg-burn-card border border-white/5 rounded-2xl p-3.5 flex items-center justify-between gap-3">
@@ -1507,11 +1810,15 @@
 
       if (tab === 'manage') {
         loadAdminDashboard();
+        if (adminState.allMembersCache.length === 0) {
+          loadAllMembersDirectory(false);
+        }
       }
     }
 
     function switchManageSubTab(sub) {
       const tabs = {
+        members: { panel: 'manage-sub-members', btn: 'manageSubMembersBtn' },
         rewards: { panel: 'manage-sub-rewards', btn: 'manageSubRewardsBtn' },
         wheel: { panel: 'manage-sub-wheel', btn: 'manageSubWheelBtn' },
         txns: { panel: 'manage-sub-txns', btn: 'manageSubTxnsBtn' }
@@ -1519,11 +1826,15 @@
 
       Object.keys(tabs).forEach(key => {
         document.getElementById(tabs[key].panel).classList.add('hidden');
-        document.getElementById(tabs[key].btn).className = 'py-2 rounded-lg text-xs font-semibold text-burn-muted';
+        document.getElementById(tabs[key].btn).className = 'py-2 rounded-lg text-[11px] font-semibold text-burn-muted';
       });
 
       document.getElementById(tabs[sub].panel).classList.remove('hidden');
-      document.getElementById(tabs[sub].btn).className = 'py-2 rounded-lg text-xs font-semibold burn-gradient-btn text-white';
+      document.getElementById(tabs[sub].btn).className = 'py-2 rounded-lg text-[11px] font-semibold burn-gradient-btn text-white';
+
+      if (sub === 'members' && adminState.allMembersCache.length === 0) {
+        loadAllMembersDirectory(false);
+      }
     }
 
     function showAdminAlert(icon, title, message) {
