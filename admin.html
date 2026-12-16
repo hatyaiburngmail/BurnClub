@@ -104,7 +104,6 @@
   <!-- 1. PIN LOGIN SCREEN                                                   -->
   <!-- ===================================================================== -->
   <div id="pinLoginScreen" class="min-h-screen flex flex-col items-center justify-center px-6 max-w-sm mx-auto py-8">
-    <!-- โลโก้ BURN เบิร์น วงกลมขอบทอง -->
     <div class="w-28 h-28 rounded-full burn-logo-glow mb-4 flex items-center justify-center overflow-hidden">
       <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="BURN STAFF Logo">
         <defs>
@@ -193,7 +192,6 @@
       <button onclick="backspacePin()" class="py-4 rounded-2xl bg-burn-card border border-white/10 text-sm font-semibold text-burn-orange active:scale-95 transition">⌫</button>
     </div>
 
-    <!-- ปุ่มติดตั้งแอปลงหน้าจอมือถือ -->
     <button id="loginInstallAppBtn" onclick="openInstallGuide()" class="mt-6 px-4 py-2.5 rounded-full bg-burn-card hover:bg-burn-elevated border border-[#F2C288]/30 text-xs text-[#F2C288] flex items-center gap-2 transition active:scale-95">
       <span>📲 ติดตั้งแอป BURN STAFF ลงหน้าจอมือถือ</span>
     </button>
@@ -538,7 +536,7 @@
         <div id="dynamicTierBreakdownGrid" class="grid grid-cols-3 gap-2 text-center text-xs"></div>
       </div>
 
-      <!-- Manage Sub-tabs (5 Tabs: สมาชิก CRM, ระดับ & แต้ม, ของรางวัล, วงล้อ, ประวัติ) -->
+      <!-- Manage Sub-tabs -->
       <div class="grid grid-cols-5 gap-1 p-1 rounded-xl bg-burn-card border border-white/10">
         <button id="manageSubMembersBtn" onclick="switchManageSubTab('members')" class="py-2 rounded-lg text-[10px] sm:text-[11px] font-semibold burn-gradient-btn text-white">
           สมาชิก
@@ -575,7 +573,7 @@
         <div id="crmMembersDirectoryList" class="space-y-2.5"></div>
       </div>
 
-      <!-- Sub-tab 2: Member Tiers & Point Calculation Rules Manager (NEW) -->
+      <!-- Sub-tab 2: Member Tiers & Point Calculation Rules Manager -->
       <div id="manage-sub-tiers" class="hidden space-y-5">
 
         <!-- Section A: Point Calculation Rules Form -->
@@ -684,7 +682,6 @@
             บันทึกระดับสมาชิก
           </button>
 
-          <!-- Current Tiers List -->
           <div class="pt-3 border-t border-white/10 space-y-2.5">
             <p class="text-xs font-semibold text-white">รายการระดับสมาชิกปัจจุบัน (เรียงตามแต้มขั้นต่ำ)</p>
             <div id="adminTiersList" class="space-y-2.5"></div>
@@ -937,6 +934,54 @@
       couponScanner: null
     };
 
+    /**
+     * จัดรูปแบบวันที่และวันเวลาให้เป็น DD/MM/YYYY และ DD/MM/YYYY HH:mm:ss เสมอ
+     */
+    function formatDisplayDate(val) {
+      if (!val || val === '-') return val === '-' ? '-' : '';
+      if (val instanceof Date && !isNaN(val.getTime())) {
+        const d = String(val.getDate()).padStart(2, '0');
+        const m = String(val.getMonth() + 1).padStart(2, '0');
+        const y = val.getFullYear();
+        return `${d}/${m}/${y}`;
+      }
+      const str = String(val).trim();
+      const dmyMatch = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      if (dmyMatch) {
+        return `${dmyMatch[1].padStart(2, '0')}/${dmyMatch[2].padStart(2, '0')}/${dmyMatch[3]}`;
+      }
+      const ymdMatch = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      if (ymdMatch) {
+        return `${ymdMatch[3].padStart(2, '0')}/${ymdMatch[2].padStart(2, '0')}/${ymdMatch[1]}`;
+      }
+      return str;
+    }
+
+    function formatDisplayDateTime(val) {
+      if (!val || val === '-') return val === '-' ? '-' : '';
+      if (val instanceof Date && !isNaN(val.getTime())) {
+        const d = String(val.getDate()).padStart(2, '0');
+        const m = String(val.getMonth() + 1).padStart(2, '0');
+        const y = val.getFullYear();
+        const hh = String(val.getHours()).padStart(2, '0');
+        const mm = String(val.getMinutes()).padStart(2, '0');
+        const ss = String(val.getSeconds()).padStart(2, '0');
+        return `${d}/${m}/${y} ${hh}:${mm}:${ss}`;
+      }
+      const str = String(val).trim();
+      const dmyMatch = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}:\d{2}(?::\d{2})?))?/);
+      if (dmyMatch) {
+        const timePart = dmyMatch[4] ? ' ' + dmyMatch[4] : '';
+        return `${dmyMatch[1].padStart(2, '0')}/${dmyMatch[2].padStart(2, '0')}/${dmyMatch[3]}${timePart}`;
+      }
+      const ymdMatch = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T\s]+(\d{1,2}:\d{2}(?::\d{2})?))?/);
+      if (ymdMatch) {
+        const timePart = ymdMatch[4] ? ' ' + ymdMatch[4] : '';
+        return `${ymdMatch[3].padStart(2, '0')}/${ymdMatch[2].padStart(2, '0')}/${ymdMatch[1]}${timePart}`;
+      }
+      return str;
+    }
+
     async function callAdminApi(payload) {
       const response = await fetch(CONFIG.GAS_URL, {
         method: 'POST',
@@ -1187,11 +1232,12 @@
       const bahtPerPoint = adminState.pointConfig.bahtPerPoint || 100;
       document.getElementById('posRateRuleBadge').innerText = `${bahtPerPoint} บาท = 1 แต้ม`;
 
+      const bdayDisplay = formatDisplayDate(member.birthday);
       document.getElementById('selectedMemberCard').classList.remove('hidden');
       document.getElementById('posMemberAvatar').src = member.pictureUrl || 'https://ui-avatars.com/api/?name=BURN&background=FF6B00&color=fff';
       document.getElementById('posMemberName').innerText = member.displayName;
       document.getElementById('posMemberPhone').innerText = member.phone;
-      document.getElementById('posMemberBirthday').innerText = member.birthday ? `🎂 ${member.birthday}` : '';
+      document.getElementById('posMemberBirthday').innerText = bdayDisplay ? `🎂 ${bdayDisplay}` : '';
       document.getElementById('posMemberTierBadge').innerText = `${member.tierIcon || '👑'} ${member.tier} (x${Number(member.multiplier).toFixed(1)})`;
       document.getElementById('posMemberPoints').innerText = Number(member.points).toLocaleString();
       document.getElementById('posMemberLifetime').innerText = Number(member.lifetimePoints).toLocaleString();
@@ -1391,7 +1437,7 @@
           document.getElementById('resCouponCustomer').innerText = res.coupon.customerName;
           document.getElementById('resCouponTitle').innerText = res.coupon.title;
           document.getElementById('resCouponDetail').innerText = res.coupon.detail || '-';
-          document.getElementById('resCouponUsedAt').innerText = res.coupon.usedAt;
+          document.getElementById('resCouponUsedAt').innerText = formatDisplayDateTime(res.coupon.usedAt);
           document.getElementById('couponCodeInput').value = '';
           showAdminAlert('✅', 'คูปองพร้อมใช้งานและตัดสิทธิ์แล้ว', `รายการ: ${res.coupon.title}\nลูกค้า: ${res.coupon.customerName}`);
         } else {
@@ -1529,33 +1575,28 @@
 
         if (res.status !== 'ok') return;
 
-        // KPI Stats
         const stats = res.stats || {};
         document.getElementById('statTotalMembers').innerText = (stats.totalMembers || 0).toLocaleString();
         document.getElementById('statTodayIssued').innerText = '+' + (stats.todayIssued || 0).toLocaleString();
         document.getElementById('statTodayRedeemed').innerText = (stats.todayRedeemed || 0).toLocaleString();
 
-        // Tiers & Tier Counts
         adminState.tiers = res.tiers || [];
         adminState.tierCounts = stats.tierCounts || {};
         renderDynamicTierSelectorsAndBreakdown();
         renderAdminTiersList();
 
-        // Point Calculation Settings
         if (res.pointConfig) {
           adminState.pointConfig = res.pointConfig;
           populatePointSettingsForm();
           document.getElementById('posRateRuleBadge').innerText = `${adminState.pointConfig.bahtPerPoint} บาท = 1 แต้ม`;
         }
 
-        // Tags
         if (Array.isArray(res.availableTags) && res.availableTags.length > 0) {
           adminState.availableTags = res.availableTags;
         }
         renderPosCrmTags();
         renderBroadcastTags();
 
-        // Rewards, Wheel & Recent Txns
         adminState.rewards = res.rewards || [];
         adminState.wheelSlices = res.wheelSlices || [];
         adminState.recentTransactions = res.recentTransactions || [];
@@ -1572,7 +1613,6 @@
       const tiers = adminState.tiers;
       const counts = adminState.tierCounts || {};
 
-      // 1. Dashboard Breakdown Grid
       const grid = document.getElementById('dynamicTierBreakdownGrid');
       if (grid) {
         grid.innerHTML = tiers.map(t => {
@@ -1587,7 +1627,6 @@
         }).join('');
       }
 
-      // 2. Broadcast Target Tier Dropdown
       const bcSelect = document.getElementById('bcTargetTier');
       if (bcSelect) {
         const prevVal = bcSelect.value;
@@ -1598,7 +1637,6 @@
         }
       }
 
-      // 3. CRM Directory Tier Filter Dropdown
       const crmSelect = document.getElementById('crmDirectoryTierFilter');
       if (crmSelect) {
         const prevFilter = crmSelect.value;
@@ -1856,6 +1894,7 @@
       }
 
       container.innerHTML = filtered.map(m => {
+        const bdayStr = formatDisplayDate(m.birthday);
         const tagsHtml = (m.tags && m.tags.length > 0)
           ? `<div class="flex flex-wrap gap-1 mt-1.5">${m.tags.map(t => `<span class="px-2 py-0.5 rounded-full bg-burn-orange/15 text-burn-orange text-[10px]">${t}</span>`).join('')}</div>`
           : '';
@@ -1868,7 +1907,7 @@
               <div class="min-w-0">
                 <p class="text-xs font-bold text-white truncate">${m.displayName}</p>
                 <p class="text-[11px] text-burn-muted">${m.phone} • <span class="text-burn-gold">${m.tierIcon || ''} ${m.tier}</span></p>
-                <p class="text-[10px] text-neutral-400">คงเหลือ <strong class="text-white">${m.points}</strong> แต้ม (ตลอดชีพ ${m.lifetimePoints})</p>
+                <p class="text-[10px] text-neutral-400">คงเหลือ <strong class="text-white">${m.points}</strong> แต้ม (ตลอดชีพ ${m.lifetimePoints})${bdayStr ? ` • 🎂 ${bdayStr}` : ''}</p>
                 ${tagsHtml}
               </div>
             </div>
@@ -2112,6 +2151,7 @@
 
       container.innerHTML = filtered.map(t => {
         const isPos = Number(t.points) > 0;
+        const dtDisplay = formatDisplayDateTime(t.dateTime);
         return `
           <div class="bg-burn-card border border-white/5 rounded-2xl p-3.5 flex items-center justify-between gap-3">
             <div class="min-w-0">
@@ -2120,7 +2160,7 @@
                 <span class="text-[10px] px-2 py-0.5 rounded bg-burn-elevated text-burn-muted shrink-0">${t.type}</span>
               </div>
               <p class="text-[11px] text-neutral-400 truncate mt-0.5">${t.detail}</p>
-              <p class="text-[10px] text-neutral-500 mt-0.5">${t.dateTime}</p>
+              <p class="text-[10px] text-neutral-500 mt-0.5">${dtDisplay}</p>
             </div>
             <span class="text-sm font-bold shrink-0 ${isPos ? 'text-burn-gold' : 'text-burn-crimson'}">
               ${isPos ? '+' + t.points : t.points} แต้ม
