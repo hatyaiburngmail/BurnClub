@@ -265,9 +265,12 @@
       </div>
 
       <div>
-        <label class="block text-xs font-medium text-burn-muted mb-1.5">วัน / เดือน / ปีเกิด (รับของขวัญวันเกิดทุกปี) <span class="text-burn-red">*</span></label>
-        <input type="date" id="regBirthday" required
-          class="w-full px-4 py-3 rounded-xl bg-burn-elevated border border-white/10 text-white focus:outline-none focus:border-burn-orange text-sm" />
+        <label class="block text-xs font-medium text-burn-muted mb-1.5">วัน / เดือน / ปีเกิด (DD/MM/YYYY ค.ศ.) <span class="text-burn-red">*</span></label>
+        <input type="text" id="regBirthday" inputmode="numeric" required maxlength="10"
+          oninput="formatBirthdayInput(this)"
+          placeholder="วว/ดด/ปปปป เช่น 24/08/1995"
+          class="w-full px-4 py-3 rounded-xl bg-burn-elevated border border-white/10 text-white placeholder-neutral-500 focus:outline-none focus:border-burn-orange text-sm tracking-wider" />
+        <p class="text-[10px] text-neutral-500 mt-1">รับของขวัญวันเกิดพิเศษจากร้าน BURN : เบิร์น ทุกปี</p>
       </div>
 
       <!-- Optional Manual Referral Input (shown only if link didn't carry ref) -->
@@ -689,6 +692,65 @@
     };
 
     /**
+     * ========================================================================
+     * ฟังก์ชันจัดรูปแบบและตรวจสอบวันที่ DD/MM/YYYY
+     * ========================================================================
+     */
+    function formatDisplayDate(val) {
+      if (!val || val === '-') return val === '-' ? '-' : '';
+      const str = String(val).trim();
+      const dmyMatch = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      if (dmyMatch) {
+        return `${dmyMatch[1].padStart(2, '0')}/${dmyMatch[2].padStart(2, '0')}/${dmyMatch[3]}`;
+      }
+      const ymdMatch = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      if (ymdMatch) {
+        return `${ymdMatch[3].padStart(2, '0')}/${ymdMatch[2].padStart(2, '0')}/${ymdMatch[1]}`;
+      }
+      return str;
+    }
+
+    function formatDisplayDateTime(val) {
+      if (!val || val === '-') return val === '-' ? '-' : '';
+      const str = String(val).trim();
+      const dmyMatch = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}:\d{2}(?::\d{2})?))?/);
+      if (dmyMatch) {
+        const timePart = dmyMatch[4] ? ' ' + dmyMatch[4] : '';
+        return `${dmyMatch[1].padStart(2, '0')}/${dmyMatch[2].padStart(2, '0')}/${dmyMatch[3]}${timePart}`;
+      }
+      const ymdMatch = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T\s]+(\d{1,2}:\d{2}(?::\d{2})?))?/);
+      if (ymdMatch) {
+        const timePart = ymdMatch[4] ? ' ' + ymdMatch[4] : '';
+        return `${ymdMatch[3].padStart(2, '0')}/${ymdMatch[2].padStart(2, '0')}/${ymdMatch[1]}${timePart}`;
+      }
+      return str;
+    }
+
+    function formatBirthdayInput(inputEl) {
+      let digits = inputEl.value.replace(/[^0-9]/g, '').slice(0, 8);
+      if (digits.length >= 5) {
+        inputEl.value = `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+      } else if (digits.length >= 3) {
+        inputEl.value = `${digits.slice(0, 2)}/${digits.slice(2)}`;
+      } else {
+        inputEl.value = digits;
+      }
+    }
+
+    function isValidDDMMYYYY(dateStr) {
+      const m = String(dateStr || '').trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+      if (!m) return false;
+      const day = Number(m[1]);
+      const month = Number(m[2]);
+      const year = Number(m[3]);
+      const currentYear = new Date().getFullYear();
+      if (year < 1900 || year > currentYear) return false;
+      if (month < 1 || month > 12) return false;
+      const maxDays = new Date(year, month, 0).getDate();
+      return day >= 1 && day <= maxDays;
+    }
+
+    /**
      * ดึงพารามิเตอร์จาก URL, liff.state, Hash และ Nested Redirect URLs
      */
     function extractQueryParamFromAllSources(paramNames) {
@@ -729,7 +791,6 @@
           }
         }
 
-        // ตรวจสอบกรณี LINE ห่อพารามิเตอร์ซ้อนใน liffRedirectUri หรือ redirect_uri
         let fullHref = window.location.href || '';
         for (let i = 0; i < 3; i++) {
           for (const key of paramNames) {
@@ -757,9 +818,6 @@
       return '';
     }
 
-    /**
-     * ดึงและเก็บรหัสผู้แนะนำ (Referral ID) ไว้ข้ามการเปลี่ยนหน้า
-     */
     function extractAndPersistReferralId() {
       let foundRef = extractQueryParamFromAllSources(['ref', 'referralId']);
 
@@ -888,9 +946,6 @@
       return await response.json();
     }
 
-    /**
-     * เริ่มต้นระบบ LIFF แบบ Auto-Login ไร้หน้าต่าง "ดำเนินการต่อ"
-     */
     async function initApp() {
       setupBrandFavicon();
       try {
@@ -1057,9 +1112,14 @@
     document.getElementById('registerForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const phone = document.getElementById('regPhone').value.trim().replace(/[^0-9]/g, '');
-      const birthday = document.getElementById('regBirthday').value;
+      const birthday = document.getElementById('regBirthday').value.trim();
+
       if (!/^0[0-9]{8,9}$/.test(phone)) {
         showAlert('📱', 'เบอร์โทรศัพท์ไม่ถูกต้อง', 'กรุณากรอกเบอร์โทรศัพท์มือถือ 9-10 หลักให้ถูกต้อง (ขึ้นต้นด้วย 0)');
+        return;
+      }
+      if (!isValidDDMMYYYY(birthday)) {
+        showAlert('🎂', 'วันเดือนปีเกิดไม่ถูกต้อง', 'กรุณากรอกวัน/เดือน/ปีเกิดในรูปแบบ DD/MM/YYYY (ปี ค.ศ.) เช่น 24/08/1995');
         return;
       }
 
@@ -1158,7 +1218,7 @@
       const expEl = document.getElementById('cardExpiryText');
       if (state.nearestExpiry) {
         expEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-burn-orange inline-block"></span>
-          <span>${state.nearestExpiry.points} แต้ม หมดอายุ ${state.nearestExpiry.date}</span>`;
+          <span>${state.nearestExpiry.points} แต้ม หมดอายุ ${formatDisplayDate(state.nearestExpiry.date)}</span>`;
       } else {
         expEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span>
           <span>แต้มมีอายุ ${expiryDays} วันนับจากวันที่ได้รับ</span>`;
@@ -1335,6 +1395,7 @@
 
       container.innerHTML = state.coupons.map((c, idx) => {
         const isActive = c.status === 'พร้อมใช้งาน';
+        const expDisplay = formatDisplayDate(c.expiryDate);
         return `
           <div onclick="${isActive ? `openCouponModalByIndex(${idx})` : ''}"
             class="bg-burn-card border ${isActive ? 'border-burn-orange/40 cursor-pointer active:scale-[0.99]' : 'border-white/5 opacity-60'} rounded-2xl p-4 flex items-center justify-between transition">
@@ -1346,7 +1407,7 @@
                 <span class="text-[10px] text-burn-muted">${c.source}</span>
               </div>
               <h4 class="text-sm font-bold text-white">${c.title}</h4>
-              <p class="text-[11px] text-burn-muted">รหัส: <span class="text-burn-gold font-mono">${c.code}</span> • หมดอายุ ${c.expiryDate}</p>
+              <p class="text-[11px] text-burn-muted">รหัส: <span class="text-burn-gold font-mono">${c.code}</span> • หมดอายุ ${expDisplay}</p>
             </div>
             ${isActive ? '<span class="px-3 py-2 rounded-xl burn-gradient-btn text-[11px] font-semibold text-white shrink-0">ใช้สิทธิ์</span>' : ''}
           </div>
@@ -1363,7 +1424,7 @@
       document.getElementById('modalCouponTitle').innerText = coupon.title;
       document.getElementById('modalCouponDetail').innerText = coupon.detail;
       document.getElementById('modalCouponCode').innerText = coupon.code;
-      document.getElementById('modalCouponExpiry').innerText = 'ใช้ได้ถึงวันที่ ' + coupon.expiryDate;
+      document.getElementById('modalCouponExpiry').innerText = 'ใช้ได้ถึงวันที่ ' + formatDisplayDate(coupon.expiryDate);
       renderQrCode('couponQrCode', coupon.code, 150);
       document.getElementById('couponModal').classList.remove('hidden');
     }
@@ -1613,18 +1674,20 @@
 
       container.innerHTML = filtered.map(t => {
         const isPositive = t.points > 0;
+        const dtDisplay = formatDisplayDateTime(t.dateTime);
+        const expDisplay = formatDisplayDate(t.expiryDate);
         return `
           <div class="bg-burn-card border border-white/5 rounded-2xl p-3.5 flex items-center justify-between">
             <div class="pr-3">
               <p class="text-xs font-semibold text-white">${t.type}</p>
               <p class="text-[11px] text-burn-muted mt-0.5">${t.detail}</p>
-              <p class="text-[10px] text-neutral-500 mt-1">${t.dateTime}</p>
+              <p class="text-[10px] text-neutral-500 mt-1">${dtDisplay}</p>
             </div>
             <div class="text-right shrink-0">
               <span class="text-sm font-bold ${isPositive ? 'text-burn-gold' : 'text-burn-crimson'}">
                 ${isPositive ? '+' + t.points : t.points} แต้ม
               </span>
-              ${isPositive && t.expiryDate !== '-' ? `<p class="text-[9px] text-neutral-500 mt-0.5">หมดอายุ ${t.expiryDate}</p>` : ''}
+              ${isPositive && expDisplay !== '-' ? `<p class="text-[9px] text-neutral-500 mt-0.5">หมดอายุ ${expDisplay}</p>` : ''}
             </div>
           </div>
         `;
